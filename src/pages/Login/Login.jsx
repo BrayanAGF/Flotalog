@@ -21,26 +21,36 @@ export function Login() {
                 <div className={styles.row}>
                     <div className={`${styles.aside} ${styles.kicker} ${styles.animFade} ${styles.d3}`}>Acceso</div>
                     <h1 className={`${styles.main} ${styles.headline}`}>
-                        <span className={`${styles.headlineLine} ${styles.animRise} ${styles.d3}`}>Cada viaje,</span>
-                        <span className={`${styles.headlineLine} ${styles.animRise} ${styles.d4}`}>
-                            cada unidad, registrados
+                        <span className={styles.desktopOnly}>
+                            <span className={`${styles.headlineLine} ${styles.animRise} ${styles.d3}`}>Cada viaje,</span>
+                            <span className={`${styles.headlineLine} ${styles.animRise} ${styles.d4}`}>
+                                cada unidad, registrados
+                                <span className={`${styles.accent} ${styles.animPop} ${styles.d8}`}>.</span>
+                            </span>
+                        </span>
+                        <span className={`${styles.mobileOnly} ${styles.headlineLine} ${styles.animRise} ${styles.d4}`}>
+                            Cada viaje, registrado
                             <span className={`${styles.accent} ${styles.animPop} ${styles.d8}`}>.</span>
                         </span>
                     </h1>
                 </div>
 
                 <div className={`${styles.row} ${styles.rowLines}`} aria-hidden="true">
-                    <div className={`${styles.aside} ${styles.divider} ${styles.animDraw} ${styles.d5}`} />
+                    <div className={`${styles.desktopOnly} ${styles.aside} ${styles.divider} ${styles.animDraw} ${styles.d5}`} />
                     <div className={`${styles.main} ${styles.divider} ${styles.animDraw} ${styles.d6}`} />
                 </div>
 
                 <div className={`${styles.row} ${styles.rowForm}`}>
-                    <div className={`${styles.aside} ${styles.intro} ${styles.animFade} ${styles.d6}`}>
+                    <div className={`${styles.desktopOnly} ${styles.aside} ${styles.intro} ${styles.animFade} ${styles.d6}`}>
                         <span className={styles.introTitle}>Iniciar sesión</span>
                         <span>Ingresa para registrar salidas, llegadas, kilometraje y combustible.</span>
                     </div>
                     <LoginForm />
                 </div>
+
+                <span className={`${styles.mobileOnly} ${styles.noteMobile} ${styles.animFade} ${styles.d9}`}>
+                    ¿Sin cuenta? Solicita acceso a tu administrador<span className={styles.accent}>.</span>
+                </span>
             </main>
         </div>
     )

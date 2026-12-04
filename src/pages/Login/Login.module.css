@@ -163,6 +163,7 @@
 .d5 { animation-delay: 0.75s; }
 .d6 { animation-delay: 0.9s; }
 .d8 { animation-delay: 1.2s; }
+.d9 { animation-delay: 1.4s; }
 
 @media (prefers-reduced-motion: reduce) {
     .animPanel,
@@ -177,4 +178,88 @@
 .serverError {
     font-size: 14px;
     color: #B3261E;
+}
+
+/* Vista de escritorio / móvil (Movil.dc.html, 390×844) */
+
+@media (min-width: 641px) {
+    .mobileOnly {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .desktopOnly {
+        display: none;
+    }
+
+    .page {
+        padding: 40px 12px 0;
+        background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 48px);
+    }
+
+    .panel {
+        padding: 28px 24px 24px;
+        gap: 36px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .tagline {
+        font-size: 10px;
+    }
+
+    .row {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 16px;
+    }
+
+    .rowLines,
+    .rowForm {
+        gap: 0;
+    }
+
+    .aside,
+    .main {
+        flex: none;
+    }
+
+    .kicker {
+        padding-top: 0;
+        font-size: 13px;
+    }
+
+    .headline {
+        font-size: 44px;
+    }
+
+    .form {
+        max-width: none;
+        gap: 28px;
+    }
+
+    .fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .actions {
+        display: block;
+    }
+
+    .actions .submit {
+        width: 100%;
+        margin-top: 8px;
+        padding: 0 24px;
+        justify-content: space-between;
+    }
+
+    .noteMobile {
+        margin-top: auto;
+        font-size: 13px;
+        color: #4F555B;
+    }
 }
