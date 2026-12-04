@@ -1,3 +1,11 @@
+import { useAuthStore } from "../../stores"
+
 export function Inicio() {
-    return <main>Inicio</main>
+    const usuario = useAuthStore((state) => state.usuario)
+
+    return (
+        <main>
+            <h1>Hola, {usuario?.nombre}</h1>
+        </main>
+    )
 }

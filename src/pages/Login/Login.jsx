@@ -1,7 +1,15 @@
+import { Navigate } from "react-router"
+import { useAuthStore } from "../../stores"
 import { LoginForm } from "./LoginForm"
 import styles from "./Login.module.css"
 
 export function Login() {
+    const token = useAuthStore((state) => state.token)
+
+    if (token) {
+        return <Navigate to="/inicio" replace />
+    }
+
     return (
         <div className={styles.page}>
             <main className={`${styles.panel} ${styles.animPanel}`}>
