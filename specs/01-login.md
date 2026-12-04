@@ -3,7 +3,7 @@
 > **Estado:** Aprobado
 > **Depende de:** —
 > **Fecha:** 2026-12-04
-> **Objetivo:** Implementar la pantalla de login de FlotaLog según el diseño `Main.dc.html`, autenticando contra el backend y llevando al usuario a una página protegida `/inicio`.
+> **Objetivo:** Implementar la pantalla de login de FlotaLog según los diseños `Main.dc.html` (escritorio) y `Movil.dc.html` (móvil), autenticando contra el backend y llevando al usuario a una página protegida `/inicio`.
 
 ---
 
@@ -11,7 +11,10 @@
 
 Es el primer módulo del proyecto. Además del login, crea la base que `AGENTS.md` da por existente y que todavía no está en el repo: `src/config/api.js`, `src/app.router.jsx`, los primeros componentes de `src/ui`, el primer store y las dependencias (`react-router`, `zustand`, `formik`, `yup`, `axios`).
 
-Referencia visual: `C:\Users\bgodinez\Downloads\Login · Web-html (1)\Main.dc.html` (preview 1440×900).
+Referencias visuales:
+
+- Escritorio: `C:\Users\bgodinez\Downloads\Login · Web-html (1)\Main.dc.html` (preview 1440×900).
+- Móvil: `C:\Users\bgodinez\Downloads\Login · App operador-html\Movil.dc.html` (preview 390×844). Se agregó a esta spec después de implementar los pasos 1–8.
 
 ---
 
@@ -31,11 +34,24 @@ Referencia visual: `C:\Users\bgodinez\Downloads\Login · Web-html (1)\Main.dc.ht
 - Página placeholder `Inicio` en `/inicio`, protegida, que muestra "Hola, <nombre>".
 - Redirecciones: `/` y rutas desconocidas → `/inicio`; `/inicio` sin sesión → `/login`; `/login` con sesión → `/inicio`.
 - Estados de carga y de error del servidor en el formulario.
+- Vista móvil (`@media (max-width: 640px)`) según `Movil.dc.html`:
+  - Fondo con padding `40px 12px 0` y rayas cada 48px.
+  - Panel con padding `28px 24px 24px` y separación de 36px entre bloques.
+  - Logo de 26px y subtítulo de 10px.
+  - "Acceso" (13px) encima del titular, no en una columna lateral.
+  - Titular de 44px con el texto "Cada viaje, registrado." en una sola línea.
+  - Un solo divisor de ancho completo.
+  - Se oculta el bloque "Iniciar sesión / Ingresa para registrar…".
+  - Campos en una sola columna con 28px de separación.
+  - Botón "Entrar" de ancho completo, con el texto a la izquierda y la flecha a la derecha, padding `0 24px` y `margin-top: 8px`.
+  - Nota "¿Sin cuenta?…" (13px) pegada al fondo del panel, con animación `fade` y retardo de 1.4s.
 
 **Fuera de alcance (para specs futuras):**
 
 - Casilla "Mantener sesión iniciada" (no se renderiza).
 - Links "Soporte", "ES" y "¿Olvidaste tu contraseña?" (no se renderizan).
+- Link "Ayuda" del diseño móvil (no se renderiza).
+- Ajustes para tablets o anchos intermedios entre 641px y la vista de escritorio.
 - Recuperación de contraseña.
 - Cambio de idioma.
 - Botón o flujo de cerrar sesión.
@@ -136,6 +152,8 @@ src/pages/Inicio/Inicio.jsx
 src/pages/index.js
 ```
 
+Modificados por la vista móvil (paso 9): `src/pages/Login/Login.jsx`, `src/pages/Login/LoginForm.jsx`, `src/pages/Login/Login.module.css` y `src/ui/Button/Button.jsx` (solo para aceptar `className`).
+
 Modificados: `package.json`, `index.html` (fuente y `lang="es"`), `src/main.jsx` (renderiza el router), `src/index.css` (reset y fuente base).
 
 Eliminados: `src/App.jsx`, `src/App.css` y los assets del scaffold que queden sin uso.
@@ -154,6 +172,7 @@ Eliminados: `src/App.jsx`, `src/App.css` y los assets del scaffold que queden si
 6. **Servicio, store y envío.** Crear `Login.service.js` (`iniciarSesion({ correo, password })` devuelve `response.data`), `src/services/index.js`, `auth.store.js` y `src/stores/index.js`. La función de envío llama al servicio, guarda la sesión con `setSesion` y navega a `/inicio` con `replace`. Mientras envía, el botón queda deshabilitado y muestra "Entrando…". Un error pone el mensaje correspondiente en `formik.status`, que se muestra bajo el botón con `role="alert"`.
 7. **Interceptor.** En `src/config/api.js` agregar un interceptor de request que lee `useAuthStore.getState().token` y, si existe, pone `Authorization: Bearer <token>`.
 8. **Protección y redirecciones.** Crear `ProtectedRoute` (sin token → `<Navigate to="/login" replace />`; con token → `<Outlet />`) y exportarlo desde `src/ui/index.js`. Envolver `/inicio` con él. En `Login`, si ya hay token, redirigir a `/inicio`. `Inicio` muestra "Hola, <usuario.nombre>".
+9. **Vista móvil.** Agregar a `Button` una prop opcional `className` que se combina con su clase base, sin cambiar su estilo ni su comportamiento. En `Login.module.css`, agregar un bloque `@media (max-width: 640px)` con los estilos de la vista móvil del alcance. Para los cambios de contenido, renderizar en `Login.jsx` y `LoginForm.jsx` las dos variantes del titular y de la nota "¿Sin cuenta?…". Cada variante lleva una clase de solo escritorio o de solo móvil que la oculta con `display: none`, así los lectores de pantalla tampoco leen la variante oculta. Prueba manual: a 390×844 la página coincide con `Movil.dc.html`, sin "Ayuda" ni "¿Olvidaste tu contraseña?", y a 1440×900 sigue igual que antes.
 
 ---
 
@@ -166,6 +185,11 @@ Eliminados: `src/App.jsx`, `src/App.css` y los assets del scaffold que queden si
 - [ ] Abrir `/inicio` sin sesión redirige a `/login`.
 - [ ] A 1440×900, `/login` muestra el logo, el titular de dos líneas con punto de acento, el bloque "Iniciar sesión", los dos campos y el botón "Entrar", como en `Main.dc.html`.
 - [ ] No aparecen la casilla "Mantener sesión iniciada" ni los links "Soporte", "ES" y "¿Olvidaste tu contraseña?".
+- [ ] A 390×844, `/login` muestra el logo, "Acceso" encima del titular "Cada viaje, registrado.", un solo divisor, los campos en una columna, el botón "Entrar" de ancho completo con la flecha a la derecha y la nota "¿Sin cuenta?…" al fondo del panel, como en `Movil.dc.html`.
+- [ ] A 390×844 no aparecen el bloque "Iniciar sesión", el link "Ayuda" ni "¿Olvidaste tu contraseña?".
+- [ ] A 390×844 no hay scroll horizontal.
+- [ ] A 641px de ancho o más se ve la vista de escritorio; a 640px o menos, la vista móvil.
+- [ ] Con la vista móvil, un lector de pantalla lee un solo titular y una sola nota "¿Sin cuenta?…".
 - [ ] Las animaciones de entrada corren al cargar y no corren con `prefers-reduced-motion: reduce` activo.
 - [ ] Enviar el formulario vacío muestra "El correo es requerido" y "La contraseña es requerida" bajo sus campos y no hace ninguna petición.
 - [ ] Enviar `abc` como correo muestra "Ingresa un correo electrónico válido".
@@ -205,6 +229,15 @@ Eliminados: `src/App.jsx`, `src/App.css` y los assets del scaffold que queden si
 - **Sí:** acento fijo `#00798A`. Es el valor por defecto del diseño.
 - **Sí:** Inter Tight desde Google Fonts. Es la fuente del diseño; no se agrega un paquete de fuentes.
 - **Sí:** se eliminan `App.jsx` y `App.css` del scaffold. El router los reemplaza.
+- **Sí:** la vista móvil entra en esta spec y no en una nueva. Decisión del usuario, tomada después de implementar los pasos 1–8.
+- **Sí:** breakpoint `max-width: 640px`. Por debajo de ese ancho ya no caben la columna de 200px ni los dos campos lado a lado.
+- **No:** breakpoints de 768px o 480px. Se descartaron por incluir tablets o por dejar apretados los anchos intermedios.
+- **Sí:** en móvil también cambia el contenido: el titular es "Cada viaje, registrado." y se oculta el bloque "Iniciar sesión", como en `Movil.dc.html`.
+- **Sí:** las variantes del titular y de la nota se renderizan dos veces y se muestran u ocultan con CSS. Mantiene una sola página con CSS Modules, sin JavaScript para detectar el ancho.
+- **No:** `display: contents` para mover la nota fuera del formulario. Tiene problemas de accesibilidad en algunos navegadores.
+- **No:** links "Ayuda" y "¿Olvidaste tu contraseña?" en móvil. Se mantiene la decisión de no mostrar acciones sin funcionalidad.
+- **Sí:** `Button` acepta `className`. El usuario autorizó este cambio mínimo en `src/ui` para que Login ponga el botón a ancho completo con la flecha a la derecha.
+- **No:** envolver el botón en un contenedor. Desde fuera no se puede cambiar la alineación interna del texto y la flecha.
 
 ---
 
@@ -223,7 +256,8 @@ Eliminados: `src/App.jsx`, `src/App.css` y los assets del scaffold que queden si
 ## Lo que **no** entra en esta spec
 
 - Casilla "Mantener sesión iniciada" y persistencia de la sesión.
-- Links "Soporte", "ES" y "¿Olvidaste tu contraseña?".
+- Links "Soporte", "ES", "Ayuda" y "¿Olvidaste tu contraseña?".
+- Ajustes para anchos intermedios (tablets).
 - Recuperación de contraseña y cambio de idioma.
 - Cerrar sesión.
 - Manejo de token expirado (401 global).

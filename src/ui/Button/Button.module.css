@@ -1,0 +1,25 @@
+.button {
+    height: 56px;
+    padding: 0 32px;
+    border: 0;
+    border-radius: 0;
+    background: #1E2226;
+    color: #F4F4F4;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.button:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
