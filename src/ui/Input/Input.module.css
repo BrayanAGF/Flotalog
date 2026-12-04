@@ -1,0 +1,69 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 13px;
+    color: #4F555B;
+}
+
+.control {
+    position: relative;
+}
+
+.field {
+    width: 100%;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #B8BDC2;
+    border-radius: 0;
+    background: transparent;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 18px;
+    color: #1E2226;
+}
+
+.field::placeholder {
+    color: #7A8086;
+}
+
+.field:focus {
+    outline: none;
+    border-bottom-color: #1E2226;
+}
+
+.field[aria-invalid="true"] {
+    border-bottom-color: #B3261E;
+}
+
+.fieldWithAction {
+    padding-right: 64px;
+}
+
+.action {
+    position: absolute;
+    right: 0;
+    top: 4px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1E2226;
+    cursor: pointer;
+}
+
+.action:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+.error {
+    font-size: 13px;
+    color: #B3261E;
+}
