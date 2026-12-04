@@ -1,5 +1,8 @@
 import { useFormik } from "formik"
+import { useNavigate } from "react-router"
 import * as Yup from "yup"
+import { iniciarSesion } from "../../services"
+import { useAuthStore } from "../../stores"
 import { Button, Input, PasswordInput } from "../../ui"
 import styles from "./Login.module.css"
 
@@ -15,8 +18,22 @@ const validationSchema = Yup.object({
 })
 
 export function LoginForm() {
-    const enviarLogin = async () => {
-        // El envío al backend se conecta en el Paso 6
+    const navigate = useNavigate()
+    const setSesion = useAuthStore((state) => state.setSesion)
+
+    const enviarLogin = async (values, { setStatus }) => {
+        setStatus(undefined)
+        try {
+            const sesion = await iniciarSesion({ correo: values.Correo, password: values.Password })
+            setSesion(sesion)
+            navigate("/inicio", { replace: true })
+        } catch (error) {
+            setStatus(
+                error.response?.status === 401
+                    ? "Correo o contraseña incorrectos"
+                    : "No se pudo conectar con el servidor. Intenta de nuevo."
+            )
+        }
     }
 
     const formik = useFormik({
@@ -57,8 +74,8 @@ export function LoginForm() {
             </div>
 
             <div className={`${styles.actions} ${styles.animRise} ${styles.d8}`}>
-                <Button type="submit">
-                    Entrar
+                <Button type="submit" loading={formik.isSubmitting}>
+                    {formik.isSubmitting ? "Entrando…" : "Entrar"}
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M4 12h16M14 6l6 6-6 6" />
                     </svg>
@@ -67,6 +84,8 @@ export function LoginForm() {
                     ¿Sin cuenta? Solicita acceso a tu administrador<span className={styles.accent}>.</span>
                 </span>
             </div>
+
+            <p role="alert" className={styles.serverError}>{formik.status}</p>
         </form>
     )
 }

@@ -173,3 +173,8 @@
         animation: none;
     }
 }
+
+.serverError {
+    font-size: 14px;
+    color: #B3261E;
+}
