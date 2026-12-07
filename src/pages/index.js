@@ -1,2 +1,2 @@
 export { Login } from "./Login/Login"
-export { Inicio } from "./Inicio/Inicio"
+export { Monitor } from "./Monitor/Monitor"

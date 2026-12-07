@@ -26,7 +26,7 @@ export function LoginForm() {
         try {
             const sesion = await iniciarSesion({ correo: values.Correo, password: values.Password })
             setSesion(sesion)
-            navigate("/inicio", { replace: true })
+            navigate("/monitor", { replace: true })
         } catch (error) {
             setStatus(
                 error.response?.status === 401

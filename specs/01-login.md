@@ -2,6 +2,7 @@
 
 > **Estado:** Aprobado
 > **Depende de:** —
+> **Nota:** la página `/inicio` fue reemplazada por `/monitor` en SPEC 02.
 > **Fecha:** 2026-12-04
 > **Objetivo:** Implementar la pantalla de login de FlotaLog según los diseños `Main.dc.html` (escritorio) y `Movil.dc.html` (móvil), autenticando contra el backend y llevando al usuario a una página protegida `/inicio`.
 
