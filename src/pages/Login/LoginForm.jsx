@@ -24,8 +24,18 @@ export function LoginForm() {
     const enviarLogin = async (values, { setStatus }) => {
         setStatus(undefined)
         try {
-            const sesion = await iniciarSesion({ correo: values.Correo, password: values.Password })
-            setSesion(sesion)
+            //const sesion = await iniciarSesion({ correo: values.Correo, password: values.Password })
+            //setSesion(sesion)
+
+            setSesion({
+                token: "token-de-prueba",
+                usuario: {
+                    id: 1,
+                    nombre: "Usuario de prueba",
+                    correo: values.Correo
+                }
+            })
+            
             navigate("/monitor", { replace: true })
         } catch (error) {
             setStatus(

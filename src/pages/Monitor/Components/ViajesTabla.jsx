@@ -103,11 +103,6 @@ export function ViajesTabla({ viajes }) {
                     ))}
                 </tbody>
             </table>
-            {viajes.length === 0 && (
-                <p className={styles.empty}>
-                    Ningún viaje coincide con ese destino<span className={styles.accent}>.</span>
-                </p>
-            )}
         </div>
     )
 }

@@ -5,6 +5,7 @@ import { normalizarTexto } from "../../helpers"
 import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
 import { ViajesTabla } from "./Components/ViajesTabla"
+import { ViajesTarjetas } from "./Components/ViajesTarjetas"
 import styles from "./Monitor.module.css"
 import { viajes } from "./viajes.data"
 
@@ -17,6 +18,7 @@ const opcionesFilas = [10, 25, 50]
 export function Monitor() {
     const [pagina, setPagina] = useState(1)
     const [filasPorPagina, setFilasPorPagina] = useState(10)
+    const [abierto, setAbierto] = useState(null)
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -37,6 +39,10 @@ export function Monitor() {
     const cambiarDestino = (event) => {
         formik.handleChange(event)
         setPagina(1)
+    }
+
+    const alternarTarjeta = (id) => {
+        setAbierto(abierto === id ? null : id)
     }
 
     const cambiarFilasPorPagina = (event) => {
@@ -102,6 +108,15 @@ export function Monitor() {
                 <div className={styles.desktopOnly}>
                     <ViajesTabla viajes={viajesPagina} />
                 </div>
+                <div className={styles.mobileOnly}>
+                    <ViajesTarjetas viajes={viajesPagina} abierto={abierto} onAlternar={alternarTarjeta} />
+                </div>
+
+                {viajesFiltrados.length === 0 && (
+                    <p className={styles.empty}>
+                        Ningún viaje coincide con ese destino<span className={styles.accent}>.</span>
+                    </p>
+                )}
 
                 {totalPaginas > 0 && (
                     <div className={styles.footer}>
