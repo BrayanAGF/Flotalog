@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { normalizarTexto } from "../../helpers"
+import { useToastStore } from "../../stores"
 import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
 import { RegistrarViajeModal } from "./Components/RegistrarViajeModal"
@@ -21,6 +22,7 @@ export function Monitor() {
     const [filasPorPagina, setFilasPorPagina] = useState(10)
     const [abierto, setAbierto] = useState(null)
     const [modalAbierto, setModalAbierto] = useState(false)
+    const mostrarToast = useToastStore((state) => state.mostrarToast)
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -148,8 +150,11 @@ export function Monitor() {
             <RegistrarViajeModal
                 open={modalAbierto}
                 onClose={() => setModalAbierto(false)}
-                // Temporal (Paso 6): el alta en la lista llega en el Paso 9
-                onRegistrar={() => setModalAbierto(false)}
+                // Temporal (Pasos 6 y 8): el alta en la lista llega en el Paso 9
+                onRegistrar={() => {
+                    setModalAbierto(false)
+                    mostrarToast("Viaje registrado (prueba).")
+                }}
             />
         </div>
     )

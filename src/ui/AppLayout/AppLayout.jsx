@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { NavLink, Outlet } from "react-router"
 import { obtenerIniciales } from "../../helpers"
 import { useAuthStore } from "../../stores"
+import { Toast } from "../Toast/Toast"
 import styles from "./AppLayout.module.css"
 
 export function AppLayout() {
@@ -71,6 +72,8 @@ export function AppLayout() {
                     <Outlet />
                 </main>
             </div>
+
+            <Toast />
         </div>
     )
 }

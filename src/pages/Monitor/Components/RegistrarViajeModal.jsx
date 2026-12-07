@@ -132,21 +132,43 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
     const total = importe + iva
     const timbrado = values.Facturar ? "pendiente" : "no_aplica"
 
-    const footer = (
-        <div className={styles.footer}>
-            <p className={styles.note}>
-                <span className={styles.required}>*</span> Obligatorio. Fecha de pago y Pagado inician como Pendiente.
-            </p>
-            <div className={styles.actions}>
-                <Button className={`${styles.footerButton} ${styles.cancelButton}`} onClick={cerrar}>Cancelar</Button>
-                <Button type="submit" form={formId} className={styles.footerButton}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                    Registrar viaje
-                </Button>
-            </div>
+    const acciones = (
+        <div className={styles.actions}>
+            <Button className={`${styles.footerButton} ${styles.cancelButton}`} onClick={cerrar}>Cancelar</Button>
+            <Button type="submit" form={formId} className={`${styles.footerButton} ${styles.submitButton}`}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+                Registrar viaje
+            </Button>
         </div>
+    )
+
+    // Ambos pies se renderizan y se alternan con CSS
+    const footer = (
+        <>
+            <div className={styles.footerDesktop}>
+                <p className={styles.note}>
+                    <span className={styles.required}>*</span> Obligatorio. Fecha de pago y Pagado inician como Pendiente.
+                </p>
+                {acciones}
+            </div>
+            <div className={styles.footerMobile}>
+                <div className={styles.mobileSummary}>
+                    <div className={styles.mobileTaxes}>
+                        <span>IVA {formatearMoneda(iva)}</span>
+                        <span className={styles.mobileTimbrado}>
+                            Timbrado <ChipTimbrado timbrado={timbrado} />
+                        </span>
+                    </div>
+                    <div className={styles.mobileTotal}>
+                        <span>Total</span>
+                        <strong>{formatearMoneda(total)}</strong>
+                    </div>
+                </div>
+                {acciones}
+            </div>
+        </>
     )
 
     return (
@@ -161,7 +183,7 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
             <form id={formId} ref={formRef} className={styles.form} onSubmit={enviar} noValidate>
                 <section className={styles.section} aria-labelledby={`${formId}-ruta`}>
                     <div className={styles.sectionHead}>
-                        <h3 id={`${formId}-ruta`} className={styles.sectionTitle}>Ruta</h3>
+                        <h3 id={`${formId}-ruta`} className={styles.sectionTitle}><span className={styles.sectionNumber}>01</span>Ruta</h3>
                         <p className={styles.sectionText}>De dónde sale, a dónde va y cuándo.</p>
                     </div>
                     <Input
@@ -203,7 +225,7 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
 
                 <section className={styles.section} aria-labelledby={`${formId}-unidad`}>
                     <div className={styles.sectionHead}>
-                        <h3 id={`${formId}-unidad`} className={styles.sectionTitle}>Unidad</h3>
+                        <h3 id={`${formId}-unidad`} className={styles.sectionTitle}><span className={styles.sectionNumber}>02</span>Unidad</h3>
                         <p className={styles.sectionText}>Quién maneja y con qué equipo.</p>
                     </div>
                     <Select
@@ -216,31 +238,35 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                         onChange={formik.handleChange}
                         error={errors.Chofer}
                     />
-                    <Select
-                        id="Camion"
-                        name="Camion"
-                        label={<Obligatorio>Camión</Obligatorio>}
-                        placeholder="Selecciona camión"
-                        options={opcionesCamion}
-                        value={values.Camion}
-                        onChange={formik.handleChange}
-                        error={errors.Camion}
-                    />
-                    <Input
-                        id="Contenedor"
-                        name="Contenedor"
-                        label="Contenedor"
-                        placeholder="p. ej. WHSU8528069"
-                        autoComplete="off"
-                        value={values.Contenedor}
-                        onChange={formik.handleChange}
-                        error={errors.Contenedor}
-                    />
+                    <div className={styles.half}>
+                        <Select
+                            id="Camion"
+                            name="Camion"
+                            label={<Obligatorio>Camión</Obligatorio>}
+                            placeholder="Selecciona camión"
+                            options={opcionesCamion}
+                            value={values.Camion}
+                            onChange={formik.handleChange}
+                            error={errors.Camion}
+                        />
+                    </div>
+                    <div className={styles.half}>
+                        <Input
+                            id="Contenedor"
+                            name="Contenedor"
+                            label="Contenedor"
+                            placeholder="p. ej. WHSU8528069"
+                            autoComplete="off"
+                            value={values.Contenedor}
+                            onChange={formik.handleChange}
+                            error={errors.Contenedor}
+                        />
+                    </div>
                 </section>
 
                 <section className={`${styles.section} ${styles.sectionCobro}`} aria-labelledby={`${formId}-cobro`}>
                     <div className={styles.sectionHead}>
-                        <h3 id={`${formId}-cobro`} className={styles.sectionTitle}>Cobro</h3>
+                        <h3 id={`${formId}-cobro`} className={styles.sectionTitle}><span className={styles.sectionNumber}>03</span>Cobro</h3>
                         <p className={styles.sectionText}>El IVA se calcula al 16% cuando el viaje se factura.</p>
                     </div>
                     <div className={styles.cliente}>
