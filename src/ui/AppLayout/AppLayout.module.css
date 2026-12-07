@@ -1,0 +1,143 @@
+.page {
+    min-height: 100vh;
+    padding: 56px clamp(16px, 4vw, 64px) 0;
+    display: flex;
+    flex-direction: column;
+    color: #1E2226;
+    background-color: #B9C6D0;
+    background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 64px);
+}
+
+.panel {
+    flex: 1;
+    min-width: 0;
+    padding: 40px clamp(20px, 3.5vw, 56px) 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    background: #F4F4F4;
+}
+
+/* Encabezado */
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.tagline {
+    margin-top: 2px;
+    font-size: 11px;
+    color: #00798A;
+}
+
+/* Navegación */
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 40px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.navLink {
+    padding: 12px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1E2226;
+    text-decoration: none;
+}
+
+.navLink:hover {
+    color: #00798A;
+}
+
+.navLink:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+.navDot {
+    display: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00798A;
+}
+
+.navLink[aria-current="page"] .navDot {
+    display: inline-block;
+}
+
+.navItem {
+    padding: 12px 0;
+    color: #4F555B;
+}
+
+.navAccount {
+    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #4F555B;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1E2226;
+    color: #F4F4F4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Contenido de la página */
+
+.content {
+    min-width: 0;
+}
+
+/* Animaciones de entrada */
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animPanel { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animFade { animation: fade 0.8s ease both; }
+
+.d2 { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .animPanel,
+    .animFade {
+        animation: none;
+    }
+}

@@ -1,7 +1,7 @@
 export function Monitor() {
     return (
-        <main>
+        <div>
             <h1>Monitor</h1>
-        </main>
+        </div>
     )
 }

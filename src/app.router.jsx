@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router"
 import { Login, Monitor } from "./pages"
-import { ProtectedRoute } from "./ui"
+import { AppLayout, ProtectedRoute } from "./ui"
 
 export const router = createBrowserRouter([
     { path: "/", element: <Navigate to="/monitor" replace /> },
@@ -8,7 +8,12 @@ export const router = createBrowserRouter([
     {
         element: <ProtectedRoute />,
         children: [
-            { path: "/monitor", element: <Monitor /> }
+            {
+                element: <AppLayout />,
+                children: [
+                    { path: "/monitor", element: <Monitor /> }
+                ]
+            }
         ]
     },
     { path: "*", element: <Navigate to="/monitor" replace /> }
