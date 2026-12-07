@@ -1,50 +1,6 @@
 import { formatearFecha, formatearMoneda } from "../../../helpers"
+import { ChipFechaPago, ChipPagado, ChipTimbrado, Menu, TipoPago } from "../../../ui"
 import styles from "../Monitor.module.css"
-
-// Chips y tipo de pago: los usan la tabla y las tarjetas
-
-function Chip({ variante, children }) {
-    return (
-        <span className={`${styles.chip} ${styles[variante]}`}>
-            <i aria-hidden="true" />
-            {children}
-        </span>
-    )
-}
-
-export function ChipTimbrado({ timbrado }) {
-    return timbrado === "no_aplica"
-        ? <Chip variante="chipNoAplica">No aplica</Chip>
-        : <Chip variante="chipPendiente">Pendiente</Chip>
-}
-
-export function ChipFechaPago({ fechaPago }) {
-    return fechaPago
-        ? <Chip variante="chipOk">{formatearFecha(fechaPago)}</Chip>
-        : <Chip variante="chipPendiente">Pendiente</Chip>
-}
-
-export function ChipPagado({ pagado, textoPendiente = "Pendiente" }) {
-    return pagado
-        ? <Chip variante="chipOk">Pagado</Chip>
-        : <Chip variante="chipPendiente">{textoPendiente}</Chip>
-}
-
-// Ícono y texto; quien lo usa pone el contenedor con flex y separación
-export function TipoPago({ tipoPago, size = 16 }) {
-    const efectivo = tipoPago === "efectivo"
-
-    return (
-        <>
-            <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#1E2226" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {efectivo
-                    ? <><rect x="3" y="6" width="18" height="12" /><circle cx="12" cy="12" r="2.5" /></>
-                    : <path d="M4 8h14l-4-4M20 16H6l4 4" />}
-            </svg>
-            {efectivo ? "Efectivo" : "Transferencia"}
-        </>
-    )
-}
 
 export function ViajesTabla({ viajes }) {
     return (
@@ -91,13 +47,7 @@ export function ViajesTabla({ viajes }) {
                             <td><ChipFechaPago fechaPago={viaje.fechaPago} /></td>
                             <td><ChipPagado pagado={viaje.pagado} /></td>
                             <td className={styles.actionsCell}>
-                                <button type="button" className={styles.kebab} aria-label={`Acciones del viaje ${viaje.id}`} disabled>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <circle cx="12" cy="5" r="1.7" />
-                                        <circle cx="12" cy="12" r="1.7" />
-                                        <circle cx="12" cy="19" r="1.7" />
-                                    </svg>
-                                </button>
+                                <Menu label={`Acciones del viaje ${viaje.id}`} items={[{ label: "Ver detalle", to: `/monitor/${viaje.id}` }]} />
                             </td>
                         </tr>
                     ))}

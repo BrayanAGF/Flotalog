@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate } from "react-router"
-import { Login, Monitor } from "./pages"
+import { DetalleViaje, Login, Monitor } from "./pages"
 import { AppLayout, ProtectedRoute } from "./ui"
 
 export const router = createBrowserRouter([
@@ -11,7 +11,8 @@ export const router = createBrowserRouter([
             {
                 element: <AppLayout />,
                 children: [
-                    { path: "/monitor", element: <Monitor /> }
+                    { path: "/monitor", element: <Monitor /> },
+                    { path: "/monitor/:id", element: <DetalleViaje /> }
                 ]
             }
         ]

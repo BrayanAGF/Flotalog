@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router"
 import { formatearFecha, formatearMoneda } from "../../../helpers"
-import { Button } from "../../../ui"
+import { Button, ChipFechaPago, ChipPagado, ChipTimbrado, TipoPago } from "../../../ui"
 import styles from "../Monitor.module.css"
-import { ChipFechaPago, ChipPagado, ChipTimbrado, TipoPago } from "./ViajesTabla"
 
 export function ViajesTarjetas({ viajes, abierto, onAlternar }) {
+    const navigate = useNavigate()
+
     return (
         <ul className={styles.cardList}>
             {viajes.map((viaje) => {
@@ -22,7 +24,7 @@ export function ViajesTarjetas({ viajes, abierto, onAlternar }) {
                             <span className={`${styles.cardLine} ${styles.cardMeta}`}>
                                 <span>#{viaje.id} · {formatearFecha(viaje.fechaViaje)}</span>
                                 <span className={styles.cardChip}>
-                                    <ChipPagado pagado={viaje.pagado} textoPendiente="Pago pendiente" />
+                                    <ChipPagado pagado={viaje.pagado} textoPendiente="Pago pendiente" className={styles.chipChico} />
                                 </span>
                             </span>
 
@@ -71,6 +73,7 @@ export function ViajesTarjetas({ viajes, abierto, onAlternar }) {
                                     <div className={styles.kv}><span>Fecha de pago</span><span><ChipFechaPago fechaPago={viaje.fechaPago} /></span></div>
                                     <div className={styles.kv}><span>Pagado</span><span><ChipPagado pagado={viaje.pagado} /></span></div>
                                 </div>
+                                <Button className={styles.viewButton} onClick={() => navigate(`/monitor/${viaje.id}`)}>Ver detalle</Button>
                                 <div className={styles.detailActions}>
                                     <Button disabled className={styles.detailButton}>Editar viaje</Button>
                                     <Button disabled className={`${styles.detailButton} ${styles.detailButtonOutline}`}>Registrar pago</Button>

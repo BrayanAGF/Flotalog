@@ -1,0 +1,53 @@
+.trigger {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1E2226;
+    cursor: pointer;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+    color: #00798A;
+}
+
+.trigger:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: -2px;
+}
+
+/* Lista en la capa superior (popover): top y right se calculan al abrir */
+.list {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    min-width: 160px;
+    padding: 0;
+    border: 1px solid #1E2226;
+    background: #F4F4F4;
+    color: #1E2226;
+    text-align: left;
+}
+
+.item {
+    height: 44px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 14px;
+    color: #1E2226;
+    text-decoration: none;
+    white-space: nowrap;
+    outline: none;
+}
+
+.item:hover,
+.item:focus {
+    background: #DFE2E4;
+}

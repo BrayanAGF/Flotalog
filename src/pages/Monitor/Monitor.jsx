@@ -2,14 +2,13 @@ import { useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { calcularIva, normalizarTexto } from "../../helpers"
-import { useToastStore } from "../../stores"
+import { useToastStore, useViajesStore } from "../../stores"
 import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
 import { RegistrarViajeModal } from "./Components/RegistrarViajeModal"
 import { ViajesTabla } from "./Components/ViajesTabla"
 import { ViajesTarjetas } from "./Components/ViajesTarjetas"
 import styles from "./Monitor.module.css"
-import { viajes as viajesIniciales } from "./viajes.data"
 
 const validationSchema = Yup.object({
     Destino: Yup.string().max(100, "El destino no puede tener más de 100 caracteres")
@@ -21,7 +20,8 @@ export function Monitor() {
     const [pagina, setPagina] = useState(1)
     const [filasPorPagina, setFilasPorPagina] = useState(10)
     const [abierto, setAbierto] = useState(null)
-    const [viajes, setViajes] = useState(viajesIniciales)
+    const viajes = useViajesStore((state) => state.viajes)
+    const agregarViaje = useViajesStore((state) => state.agregarViaje)
     const [modalAbierto, setModalAbierto] = useState(false)
     const mostrarToast = useToastStore((state) => state.mostrarToast)
 
@@ -75,7 +75,7 @@ export function Monitor() {
         }
 
         // Limpiar el buscador y volver a la página 1 garantiza que el viaje nuevo se vea primero
-        setViajes([nuevoViaje, ...viajes])
+        agregarViaje(nuevoViaje)
         formik.resetForm()
         setPagina(1)
         setModalAbierto(false)
