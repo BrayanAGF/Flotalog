@@ -1,13 +1,19 @@
-import { useState } from "react"
-import { formatearFecha, formatearMoneda, formatearPorcentaje } from "../../../helpers"
+import { useEffect, useRef, useState } from "react"
+import { desglosarGastos, formatearFecha, formatearMoneda } from "../../../helpers"
 import { useToastStore } from "../../../stores"
+import { Button, Modal } from "../../../ui"
 import detalleStyles from "../DetalleViaje.module.css"
 import { GastoForm } from "./GastoForm"
 import styles from "./GastosViaje.module.css"
+import { PanelGastos } from "./PanelGastos"
+import { TablaGastos } from "./TablaGastos"
 
 export function GastosViaje({ viaje }) {
     const [gastos, setGastos] = useState([])
     const [ultimoAgregado, setUltimoAgregado] = useState(null)
+    const [porEliminar, setPorEliminar] = useState(null)
+    const listaRef = useRef(null)
+    const enfocarListaRef = useRef(false)
     const mostrarToast = useToastStore((state) => state.mostrarToast)
 
     const agregarGasto = (datos) => {
@@ -16,6 +22,27 @@ export function GastosViaje({ viaje }) {
         setUltimoAgregado(id)
         mostrarToast("Gasto agregado.")
     }
+
+    const cancelarEliminar = () => setPorEliminar(null)
+
+    const confirmarEliminar = () => {
+        setGastos(gastos.filter((gasto) => gasto.id !== porEliminar.id))
+        setPorEliminar(null)
+        mostrarToast("Gasto eliminado.")
+        // El botón que abrió el modal ya no existe; el foco se manda a la lista cuando el modal se cierra
+        enfocarListaRef.current = true
+    }
+
+    // Corre después del efecto del Modal (los efectos de los hijos van primero), que es el que cierra el <dialog>
+    useEffect(() => {
+        if (!enfocarListaRef.current) return
+        enfocarListaRef.current = false
+        listaRef.current?.focus()
+    })
+
+    // Por fecha ascendente; a igual fecha, en orden de captura. Las fechas ISO se comparan como texto
+    const gastosOrdenados = [...gastos].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.id - b.id)
+    const desglose = desglosarGastos(gastos)
 
     const totalGastos = gastos.reduce((suma, gasto) => suma + gasto.monto, 0)
     const totalViaje = viaje.importe + viaje.iva
@@ -37,50 +64,39 @@ export function GastosViaje({ viaje }) {
                 <GastoForm onAgregar={agregarGasto} />
 
                 <div className={styles.contenido}>
-                    <div className={styles.tablaContenedor}>
-                        <table className={styles.tabla}>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Fecha</th>
-                                    <th scope="col">Concepto</th>
-                                    <th scope="col">Descripción</th>
-                                    <th scope="col" className={styles.derecha}>Monto</th>
-                                    <th scope="col"><span className={detalleStyles.srOnly}>Acciones</span></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {gastos.map((gasto) => (
-                                    <tr key={gasto.id} className={gasto.id === ultimoAgregado ? styles.filaNueva : undefined}>
-                                        <td className={styles.celdaFecha}>{formatearFecha(gasto.fecha)}</td>
-                                        <td className={styles.celdaConcepto}>{gasto.concepto}</td>
-                                        <td className={styles.celdaDescripcion}>{gasto.descripcion || "—"}</td>
-                                        <td className={`${styles.derecha} ${styles.celdaMonto}`}>{formatearMoneda(gasto.monto)}</td>
-                                        <td className={styles.celdaAcciones} />
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                        {gastos.length === 0 && (
-                            <p className={styles.vacio}>
-                                Este viaje aún no tiene gastos<span className={detalleStyles.accent}>.</span>
-                            </p>
-                        )}
-                    </div>
-
-                    <div className={styles.panel}>
-                        <span className={styles.panelTitulo}>Por concepto</span>
-                        <div className={styles.barra} />
-                        <div className={styles.divisor} />
-                        <div className={detalleStyles.sum}><span>Total del viaje</span><span>{formatearMoneda(totalViaje)}</span></div>
-                        <div className={detalleStyles.sum}><span>Total de gastos</span><span>− {formatearMoneda(totalGastos)}</span></div>
-                        <div className={styles.utilidad}>
-                            <span>Utilidad</span>
-                            <span className={utilidad < 0 ? styles.negativo : undefined}>{formatearMoneda(utilidad)}</span>
-                        </div>
-                        <span className={styles.margen}>{formatearPorcentaje(margen)} del total</span>
-                    </div>
+                    <TablaGastos
+                        ref={listaRef}
+                        gastos={gastosOrdenados}
+                        ultimoAgregado={ultimoAgregado}
+                        onEliminar={setPorEliminar}
+                    />
+                    <PanelGastos
+                        desglose={desglose}
+                        totalGastos={totalGastos}
+                        totalViaje={totalViaje}
+                        utilidad={utilidad}
+                        margen={margen}
+                    />
                 </div>
             </div>
+
+            <Modal
+                open={porEliminar !== null}
+                onClose={cancelarEliminar}
+                title="Eliminar gasto"
+                footer={
+                    <div className={styles.accionesModal}>
+                        <Button data-autofocus className={`${styles.botonModal} ${styles.botonModalBorde}`} onClick={cancelarEliminar}>Cancelar</Button>
+                        <Button className={styles.botonModal} onClick={confirmarEliminar}>Eliminar</Button>
+                    </div>
+                }
+            >
+                {porEliminar && (
+                    <p className={styles.textoModal}>
+                        Se eliminará el gasto {porEliminar.concepto} de {formatearMoneda(porEliminar.monto)} del {formatearFecha(porEliminar.fecha)}. Esta acción no se puede deshacer.
+                    </p>
+                )}
+            </Modal>
         </section>
     )
 }

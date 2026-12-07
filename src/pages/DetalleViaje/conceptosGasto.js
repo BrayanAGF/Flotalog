@@ -8,3 +8,5 @@ export const conceptosGasto = [
     { nombre: "Pensión", color: "#A3A9AE" },
     { nombre: "Otro", color: "#C9CDD1" }
 ]
+
+export const colorPorConcepto = Object.fromEntries(conceptosGasto.map((concepto) => [concepto.nombre, concepto.color]))
