@@ -1,6 +1,6 @@
 # SPEC 05 — Detalle de viaje: gastos y utilidad
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 03, SPEC 04
 > **Fecha:** 2026-12-07
 > **Objetivo:** Agregar al detalle de viaje la sección "Gastos", donde se capturan, listan y eliminan los gastos del viaje con su desglose por concepto y la utilidad, y en móvil las pestañas "Resumen" y "Gastos", según los diseños `Detalle de viaje · Web` y `Detalle de viaje · Móvil`.

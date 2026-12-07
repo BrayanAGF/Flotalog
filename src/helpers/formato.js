@@ -20,3 +20,13 @@ export function obtenerFechaHoy() {
     const dia = String(hoy.getDate()).padStart(2, "0")
     return `${hoy.getFullYear()}-${mes}-${dia}`
 }
+
+const formatoPorcentaje = new Intl.NumberFormat("es-MX", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+})
+
+// Recibe una fracción (0.8222) y devuelve el porcentaje con 1 decimal ("82.2%")
+export function formatearPorcentaje(fraccion) {
+    return `${formatoPorcentaje.format(fraccion * 100)}%`
+}

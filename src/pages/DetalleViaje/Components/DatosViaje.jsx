@@ -4,7 +4,7 @@ import styles from "../DetalleViaje.module.css"
 
 export function DatosViaje({ viaje }) {
     return (
-        <section className={`${styles.section} ${styles.animRise} ${styles.d5}`} aria-labelledby="datos-viaje-titulo">
+        <section id="seccion-resumen" className={`${styles.section} ${styles.seccionResumen} ${styles.animRise} ${styles.d5}`} aria-labelledby="datos-viaje-titulo">
             <div className={styles.sectionSide}>
                 <h2 id="datos-viaje-titulo" className={styles.sectionTitle}>Datos del viaje</h2>
                 <p>Lo que registraste al darlo de alta en el monitor.</p>

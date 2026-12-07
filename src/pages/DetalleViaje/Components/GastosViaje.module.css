@@ -1,0 +1,426 @@
+/* Sección "Gastos" (escritorio) */
+
+.body {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 40px;
+}
+
+/* Tabla de gastos */
+
+.tablaContenedor {
+    flex: 1 1 520px;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabla th {
+    padding: 0 14px 12px;
+    border-bottom: 1px solid #1E2226;
+    font-size: 12px;
+    font-weight: 500;
+    color: #4F555B;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabla td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #DADDE0;
+    vertical-align: middle;
+}
+
+.tabla .derecha {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.vacio {
+    margin: 0;
+    padding: 32px 0;
+    font-size: 15px;
+    color: #4F555B;
+}
+
+/* Panel "Por concepto" */
+
+.panel {
+    flex: 0 1 300px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.panelTitulo {
+    font-size: 12px;
+    color: #4F555B;
+}
+
+.barra {
+    width: 100%;
+    height: 10px;
+    display: flex;
+    background: #DADDE0;
+}
+
+.divisor {
+    height: 1px;
+    margin-top: 6px;
+    background: #1E2226;
+}
+
+.utilidad {
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.utilidad > span:first-child {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.utilidad > span:last-child {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.utilidad .negativo {
+    color: #B23A0A;
+}
+
+.margen {
+    font-size: 13px;
+    color: #4F555B;
+    text-align: right;
+}
+
+/* Formulario de gasto en línea */
+
+.formulario {
+    padding: 20px 22px 22px;
+    background: #E9EBEC;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
+    align-items: start;
+    gap: 16px 24px;
+}
+
+.obligatorio {
+    color: #00798A;
+}
+
+/* Dos clases para ganarle a .button de src/ui sin depender del orden de los CSS */
+.formulario .botonAgregar {
+    height: 48px;
+    margin-top: 24px; /* alto de la etiqueta + diferencia entre campo (52px) y botón (48px) */
+    padding: 0 24px;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.formulario .botonAgregar:hover {
+    background: #00798A;
+}
+
+/* Filas de la tabla */
+
+.celdaFecha {
+    white-space: nowrap;
+    color: #4F555B;
+}
+
+.celdaDescripcion {
+    color: #4F555B;
+}
+
+.celdaMonto {
+    font-weight: 600;
+}
+
+.tabla .celdaAcciones {
+    width: 44px;
+    padding: 0;
+    text-align: right;
+}
+
+.tabla tbody tr:hover {
+    background: #ECEEEF;
+}
+
+@keyframes flash {
+    from { background: #D3E7E9; }
+    to { background: transparent; }
+}
+
+.filaNueva td {
+    animation: flash 1.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filaNueva td {
+        animation: none;
+    }
+}
+
+/* Concepto con su color */
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.etiqueta i {
+    width: 8px;
+    height: 8px;
+    flex: none;
+}
+
+/* Desglose del panel */
+
+.barra span {
+    height: 10px;
+}
+
+.desglose {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.desglose .etiquetaPanel {
+    font-weight: 400;
+    color: #1E2226;
+}
+
+/* Eliminar gasto */
+
+.tablaContenedor:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+.botonEliminar {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.botonEliminar:hover {
+    background: #DFE2E4;
+}
+
+.botonEliminar:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: -2px;
+}
+
+.textoModal {
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #4F555B;
+}
+
+.accionesModal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Dos clases para ganarle a .button de src/ui sin depender del orden de los CSS */
+.accionesModal .botonModal {
+    height: 48px;
+    padding: 0 24px;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.accionesModal .botonModalBorde {
+    border: 1px solid #1E2226;
+    background: transparent;
+    color: #1E2226;
+}
+
+.accionesModal .botonModalBorde:hover {
+    background: #DFE2E4;
+}
+
+@media (max-width: 640px) {
+    .accionesModal .botonModal {
+        flex: 1;
+    }
+}
+
+/* Formulario en la hoja "Nuevo gasto" (móvil): Concepto y Descripción a todo el ancho, Fecha y Monto en dos columnas */
+
+.formulario.formularioHoja {
+    padding: 0 0 24px;
+    background: transparent;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.formularioHoja > :nth-child(1),
+.formularioHoja > :nth-child(2),
+.formularioHoja > :nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+.formularioHoja .botonAgregar {
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* Vista móvil de la sección */
+
+.soloMovil {
+    display: none;
+}
+
+.resumenMovil {
+    padding-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.resumenDato {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resumenDato > span:first-child {
+    font-size: 12px;
+    color: #5C6268;
+}
+
+.resumenDato > span:last-child {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.resumenDato > span.negativo {
+    color: #B23A0A;
+}
+
+.resumenDatoDerecha {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.lista {
+    border-top: 1px solid #1E2226;
+}
+
+.lista:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+.listaItems {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.listaFila {
+    padding: 12px 0;
+    border-bottom: 1px solid #DADDE0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.listaTexto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.listaDetalle {
+    overflow: hidden;
+    font-size: 13px;
+    color: #5C6268;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.listaMonto {
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.listaEliminar {
+    margin-right: -12px;
+    flex: none;
+}
+
+/* Dos clases para ganarle a .button de src/ui sin depender del orden de los CSS */
+.soloMovil .botonAgregarMovil {
+    width: 100%;
+    height: 48px;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+@media (max-width: 640px) {
+    .soloEscritorio {
+        display: none;
+    }
+
+    .soloMovil {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .barra,
+    .barra span {
+        height: 8px;
+    }
+
+    .vacio {
+        padding: 28px 0;
+    }
+}

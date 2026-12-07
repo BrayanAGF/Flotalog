@@ -452,3 +452,59 @@
         font-size: 24px;
     }
 }
+
+/* Pestañas del detalle móvil (SPEC 05). Fuera de móvil las oculta .mobileOnly */
+
+.tabs {
+    margin: 0 -24px; /* a todo el ancho del panel del layout, que en móvil tiene 24px a los lados */
+    padding: 0 12px;
+    border-bottom: 1px solid #CDD1D5;
+}
+
+.tab {
+    flex: 1;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #5C6268;
+    cursor: pointer;
+}
+
+.tab:hover {
+    color: #1E2226;
+}
+
+.tab:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: -2px;
+}
+
+.tabActiva {
+    border-bottom-color: #1E2226;
+    color: #1E2226;
+}
+
+@media (max-width: 640px) {
+    .tabs {
+        display: flex;
+    }
+
+    /* Clases y no ids: CSS Modules también renombra los ids, que no coincidirían con los del JSX */
+    .page[data-seccion="resumen"] .seccionGastos,
+    .page[data-seccion="gastos"] .seccionResumen,
+    .page[data-seccion="gastos"] .actions {
+        display: none;
+    }
+}
+
+/* Al cambiar de pestaña la sección vuelve a mostrarse y su animación se reinicia: en móvil entra con fade, sin retraso */
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+    .page .section {
+        animation: fade 0.8s ease both;
+    }
+}
