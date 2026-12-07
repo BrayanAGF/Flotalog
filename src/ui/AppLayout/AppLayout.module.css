@@ -46,6 +46,25 @@
     color: #00798A;
 }
 
+/* Botón de menú (solo móvil) */
+
+.menuButton {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+}
+
+.menuButton:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
 /* Navegación */
 
 .nav {
@@ -139,5 +158,52 @@
     .animPanel,
     .animFade {
         animation: none;
+    }
+}
+
+/* Vista móvil (Viajes · Móvil, 390×844) */
+
+@media (max-width: 640px) {
+    .page {
+        padding: 40px 12px 0;
+        background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 48px);
+    }
+
+    .panel {
+        padding: 24px 24px 32px;
+        gap: 24px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .tagline {
+        font-size: 10px;
+    }
+
+    .menuButton {
+        display: inline-flex;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .nav.navOpen {
+        width: 100%;
+        margin-top: 16px;
+        padding-top: 8px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 0;
+        border-top: 1px solid #CDD1D5;
     }
 }
