@@ -1,6 +1,6 @@
 # SPEC 02 — Módulo Monitor y layout de sesión iniciada
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-04
 > **Objetivo:** Crear el layout compartido de las páginas con sesión iniciada y el módulo Monitor en `/monitor`, que lista viajes de ejemplo con filtro por destino y paginación, según los diseños `Viajes · Web` (escritorio) y `Viajes · Móvil` (móvil).
@@ -155,9 +155,9 @@ src/ui/AppLayout/AppLayout.jsx
 src/ui/AppLayout/AppLayout.module.css
 src/pages/Monitor/Monitor.jsx
 src/pages/Monitor/Monitor.module.css
-src/pages/Monitor/ViajesTabla.jsx
-src/pages/Monitor/ViajesTarjetas.jsx
-src/pages/Monitor/Paginacion.jsx
+src/pages/Monitor/Components/ViajesTabla.jsx
+src/pages/Monitor/Components/ViajesTarjetas.jsx
+src/pages/Monitor/Components/Paginacion.jsx
 src/pages/Monitor/viajes.data.js
 ```
 
