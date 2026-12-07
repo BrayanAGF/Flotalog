@@ -1,7 +1,6 @@
 import { formatearFecha, formatearMoneda } from "../../../helpers"
-import { Button } from "../../../ui"
+import { Button, ChipFechaPago, ChipPagado, ChipTimbrado, TipoPago } from "../../../ui"
 import styles from "../Monitor.module.css"
-import { ChipFechaPago, ChipPagado, ChipTimbrado, TipoPago } from "./ViajesTabla"
 
 export function ViajesTarjetas({ viajes, abierto, onAlternar }) {
     return (
@@ -22,7 +21,7 @@ export function ViajesTarjetas({ viajes, abierto, onAlternar }) {
                             <span className={`${styles.cardLine} ${styles.cardMeta}`}>
                                 <span>#{viaje.id} · {formatearFecha(viaje.fechaViaje)}</span>
                                 <span className={styles.cardChip}>
-                                    <ChipPagado pagado={viaje.pagado} textoPendiente="Pago pendiente" />
+                                    <ChipPagado pagado={viaje.pagado} textoPendiente="Pago pendiente" className={styles.chipChico} />
                                 </span>
                             </span>
 

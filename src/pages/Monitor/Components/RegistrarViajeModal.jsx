@@ -2,9 +2,8 @@ import { useId, useRef } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { calcularIva, formatearMoneda, obtenerFechaHoy } from "../../../helpers"
-import { Button, Checkbox, Input, Modal, SegmentedControl, Select } from "../../../ui"
+import { Button, Checkbox, ChipTimbrado, Input, Modal, SegmentedControl, Select } from "../../../ui"
 import { viajes } from "../viajes.data"
-import { ChipTimbrado } from "./ViajesTabla"
 import styles from "./RegistrarViajeModal.module.css"
 
 const SOLO_LETRAS = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/

@@ -261,7 +261,8 @@
     color: #5C6268;
 }
 
-.cardChip .chip {
+/* Dos clases para ganarle a .chip de EstadoViaje sin depender del orden de los CSS */
+.cardChip .chipChico {
     font-size: 12px;
 }
 
@@ -469,40 +470,6 @@
 .pageButton:focus-visible {
     outline: 2px solid #00798A;
     outline-offset: 3px;
-}
-
-/* Chips de estado */
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: #1E2226;
-    white-space: nowrap;
-}
-
-.chip i {
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-}
-
-.chipPendiente i {
-    background: #C2410C;
-}
-
-.chipOk i {
-    background: #00798A;
-}
-
-.chipNoAplica {
-    color: #5C6268;
-}
-
-.chipNoAplica i {
-    border: 1px solid #8A9096;
 }
 
 /* Animaciones de entrada */
