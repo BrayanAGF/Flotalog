@@ -1,10 +1,21 @@
 import { useState } from "react"
-import { formatearMoneda, formatearPorcentaje } from "../../../helpers"
+import { formatearFecha, formatearMoneda, formatearPorcentaje } from "../../../helpers"
+import { useToastStore } from "../../../stores"
 import detalleStyles from "../DetalleViaje.module.css"
+import { GastoForm } from "./GastoForm"
 import styles from "./GastosViaje.module.css"
 
 export function GastosViaje({ viaje }) {
-    const [gastos] = useState([])
+    const [gastos, setGastos] = useState([])
+    const [ultimoAgregado, setUltimoAgregado] = useState(null)
+    const mostrarToast = useToastStore((state) => state.mostrarToast)
+
+    const agregarGasto = (datos) => {
+        const id = gastos.reduce((max, gasto) => Math.max(max, gasto.id), 0) + 1
+        setGastos([...gastos, { id, ...datos }])
+        setUltimoAgregado(id)
+        mostrarToast("Gasto agregado.")
+    }
 
     const totalGastos = gastos.reduce((suma, gasto) => suma + gasto.monto, 0)
     const totalViaje = viaje.importe + viaje.iva
@@ -23,6 +34,8 @@ export function GastosViaje({ viaje }) {
             </div>
 
             <div className={styles.body}>
+                <GastoForm onAgregar={agregarGasto} />
+
                 <div className={styles.contenido}>
                     <div className={styles.tablaContenedor}>
                         <table className={styles.tabla}>
@@ -35,7 +48,17 @@ export function GastosViaje({ viaje }) {
                                     <th scope="col"><span className={detalleStyles.srOnly}>Acciones</span></th>
                                 </tr>
                             </thead>
-                            <tbody />
+                            <tbody>
+                                {gastos.map((gasto) => (
+                                    <tr key={gasto.id} className={gasto.id === ultimoAgregado ? styles.filaNueva : undefined}>
+                                        <td className={styles.celdaFecha}>{formatearFecha(gasto.fecha)}</td>
+                                        <td className={styles.celdaConcepto}>{gasto.concepto}</td>
+                                        <td className={styles.celdaDescripcion}>{gasto.descripcion || "—"}</td>
+                                        <td className={`${styles.derecha} ${styles.celdaMonto}`}>{formatearMoneda(gasto.monto)}</td>
+                                        <td className={styles.celdaAcciones} />
+                                    </tr>
+                                ))}
+                            </tbody>
                         </table>
                         {gastos.length === 0 && (
                             <p className={styles.vacio}>

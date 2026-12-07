@@ -116,3 +116,77 @@
     color: #4F555B;
     text-align: right;
 }
+
+/* Formulario de gasto en línea */
+
+.formulario {
+    padding: 20px 22px 22px;
+    background: #E9EBEC;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
+    align-items: start;
+    gap: 16px 24px;
+}
+
+.obligatorio {
+    color: #00798A;
+}
+
+/* Dos clases para ganarle a .button de src/ui sin depender del orden de los CSS */
+.formulario .botonAgregar {
+    height: 48px;
+    margin-top: 24px; /* alto de la etiqueta + diferencia entre campo (52px) y botón (48px) */
+    padding: 0 24px;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.formulario .botonAgregar:hover {
+    background: #00798A;
+}
+
+/* Filas de la tabla */
+
+.celdaFecha {
+    white-space: nowrap;
+    color: #4F555B;
+}
+
+.celdaConcepto {
+    font-weight: 500;
+}
+
+.celdaDescripcion {
+    color: #4F555B;
+}
+
+.celdaMonto {
+    font-weight: 600;
+}
+
+.tabla .celdaAcciones {
+    width: 44px;
+    padding: 0;
+    text-align: right;
+}
+
+.tabla tbody tr:hover {
+    background: #ECEEEF;
+}
+
+@keyframes flash {
+    from { background: #D3E7E9; }
+    to { background: transparent; }
+}
+
+.filaNueva td {
+    animation: flash 1.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filaNueva td {
+        animation: none;
+    }
+}
