@@ -1,13 +1,23 @@
+import { useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
+import { normalizarTexto } from "../../helpers"
 import { Button, Input } from "../../ui"
+import { Paginacion } from "./Components/Paginacion"
+import { ViajesTabla } from "./Components/ViajesTabla"
 import styles from "./Monitor.module.css"
+import { viajes } from "./viajes.data"
 
 const validationSchema = Yup.object({
     Destino: Yup.string().max(100, "El destino no puede tener más de 100 caracteres")
 })
 
+const opcionesFilas = [10, 25, 50]
+
 export function Monitor() {
+    const [pagina, setPagina] = useState(1)
+    const [filasPorPagina, setFilasPorPagina] = useState(10)
+
     const formik = useFormik({
         validateOnBlur: false,
         validateOnChange: true,
@@ -17,6 +27,22 @@ export function Monitor() {
         validationSchema,
         onSubmit: () => {}
     })
+
+    const busqueda = normalizarTexto(formik.values.Destino)
+    const viajesFiltrados = viajes.filter((viaje) => normalizarTexto(viaje.destino).includes(busqueda))
+    const totalPaginas = Math.ceil(viajesFiltrados.length / filasPorPagina)
+    const inicio = (pagina - 1) * filasPorPagina
+    const viajesPagina = viajesFiltrados.slice(inicio, inicio + filasPorPagina)
+
+    const cambiarDestino = (event) => {
+        formik.handleChange(event)
+        setPagina(1)
+    }
+
+    const cambiarFilasPorPagina = (event) => {
+        setFilasPorPagina(Number(event.target.value))
+        setPagina(1)
+    }
 
     return (
         <div className={styles.page}>
@@ -60,7 +86,7 @@ export function Monitor() {
                         placeholder="Buscar por destino"
                         autoComplete="off"
                         value={formik.values.Destino}
-                        onChange={formik.handleChange}
+                        onChange={cambiarDestino}
                         error={formik.errors.Destino}
                         icon={
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F555B" strokeWidth="1.8" strokeLinecap="round">
@@ -70,6 +96,36 @@ export function Monitor() {
                         }
                     />
                 </form>
+            </div>
+
+            <div className={`${styles.results} ${styles.animRise} ${styles.d7}`}>
+                <div className={styles.desktopOnly}>
+                    <ViajesTabla viajes={viajesPagina} />
+                </div>
+
+                {totalPaginas > 0 && (
+                    <div className={styles.footer}>
+                        <div className={`${styles.desktopOnly} ${styles.rowsPerPage}`}>
+                            <label htmlFor="filas-por-pagina">Filas por página:</label>
+                            <div className={styles.selectWrapper}>
+                                <select
+                                    id="filas-por-pagina"
+                                    className={styles.select}
+                                    value={filasPorPagina}
+                                    onChange={cambiarFilasPorPagina}
+                                >
+                                    {opcionesFilas.map((opcion) => (
+                                        <option key={opcion} value={opcion}>{opcion}</option>
+                                    ))}
+                                </select>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1E2226" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
+                            </div>
+                        </div>
+                        <Paginacion pagina={pagina} totalPaginas={totalPaginas} onCambiar={setPagina} />
+                    </div>
+                )}
             </div>
         </div>
     )
