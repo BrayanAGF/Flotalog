@@ -1,5 +1,5 @@
 import { formatearFecha, formatearMoneda } from "../../../helpers"
-import { ChipFechaPago, ChipPagado, ChipTimbrado, TipoPago } from "../../../ui"
+import { ChipFechaPago, ChipPagado, ChipTimbrado, Menu, TipoPago } from "../../../ui"
 import styles from "../Monitor.module.css"
 
 export function ViajesTabla({ viajes }) {
@@ -47,13 +47,7 @@ export function ViajesTabla({ viajes }) {
                             <td><ChipFechaPago fechaPago={viaje.fechaPago} /></td>
                             <td><ChipPagado pagado={viaje.pagado} /></td>
                             <td className={styles.actionsCell}>
-                                <button type="button" className={styles.kebab} aria-label={`Acciones del viaje ${viaje.id}`} disabled>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <circle cx="12" cy="5" r="1.7" />
-                                        <circle cx="12" cy="12" r="1.7" />
-                                        <circle cx="12" cy="19" r="1.7" />
-                                    </svg>
-                                </button>
+                                <Menu label={`Acciones del viaje ${viaje.id}`} items={[{ label: "Ver detalle", to: `/monitor/${viaje.id}` }]} />
                             </td>
                         </tr>
                     ))}
