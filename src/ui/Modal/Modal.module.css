@@ -1,0 +1,99 @@
+:global(html:has(dialog[open])) {
+    overflow: hidden;
+}
+
+.dialog {
+    width: calc(100% - 48px);
+    max-width: 1000px;
+    max-height: calc(100dvh - 48px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #F4F4F4;
+    color: #1E2226;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+}
+
+.dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.dialog::backdrop {
+    background: rgba(30, 34, 38, 0.6);
+}
+
+/* Encabezado */
+
+.header {
+    flex: none;
+    padding: 36px 48px 24px;
+    border-bottom: 1px solid #1E2226;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.headings {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    color: #00798A;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.accent {
+    color: #00798A;
+}
+
+.close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-top: 2px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1E2226;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #00798A;
+}
+
+.close:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+/* Cuerpo y pie */
+
+.body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 48px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.footer {
+    flex: none;
+    padding: 20px 48px;
+    border-top: 1px solid #DADDE0;
+}

@@ -2,7 +2,7 @@ import { useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { normalizarTexto } from "../../helpers"
-import { Button, Input } from "../../ui"
+import { Button, Input, Modal } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
 import { ViajesTabla } from "./Components/ViajesTabla"
 import { ViajesTarjetas } from "./Components/ViajesTarjetas"
@@ -19,6 +19,7 @@ export function Monitor() {
     const [pagina, setPagina] = useState(1)
     const [filasPorPagina, setFilasPorPagina] = useState(10)
     const [abierto, setAbierto] = useState(null)
+    const [modalAbierto, setModalAbierto] = useState(false)
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -60,7 +61,7 @@ export function Monitor() {
                         <span className={`${styles.accent} ${styles.animPop} ${styles.d7}`}>.</span>
                     </h1>
                 </div>
-                <Button disabled className={`${styles.newButton} ${styles.animRise} ${styles.d4}`}>
+                <Button onClick={() => setModalAbierto(true)} className={`${styles.newButton} ${styles.animRise} ${styles.d4}`}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
                     </svg>
@@ -142,6 +143,22 @@ export function Monitor() {
                     </div>
                 )}
             </div>
+
+            <Modal
+                open={modalAbierto}
+                onClose={() => setModalAbierto(false)}
+                eyebrow="Operación · Nuevo registro"
+                title="Registrar viaje"
+                footer={<Button onClick={() => setModalAbierto(false)}>Cancelar</Button>}
+            >
+                {/* Cuerpo de prueba temporal (Paso 1); el Paso 6 lo reemplaza por el formulario */}
+                <div style={{ padding: "32px 0", display: "flex", flexDirection: "column", gap: 24 }}>
+                    <Input id="prueba-destino" name="PruebaDestino" label="Destino" placeholder="Ciudad de destino" data-autofocus />
+                    {Array.from({ length: 12 }, (_, i) => (
+                        <p key={i}>Contenido de prueba para verificar el scroll interno del modal.</p>
+                    ))}
+                </div>
+            </Modal>
         </div>
     )
 }
