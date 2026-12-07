@@ -1,0 +1,53 @@
+.wrapper {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 13px;
+    color: #4F555B;
+}
+
+.control {
+    position: relative;
+}
+
+.field {
+    width: 100%;
+    height: 52px;
+    padding: 0 28px 0 0;
+    border: 0;
+    border-bottom: 1px solid #B8BDC2;
+    border-radius: 0;
+    background: transparent;
+    appearance: none;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 18px;
+    color: #1E2226;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.field:focus {
+    outline: none;
+    border-bottom-color: #1E2226;
+}
+
+.field[aria-invalid="true"] {
+    border-bottom-color: #B3261E;
+}
+
+.chevron {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.error {
+    font-size: 13px;
+    color: #B3261E;
+}

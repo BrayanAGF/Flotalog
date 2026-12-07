@@ -1,0 +1,214 @@
+:global(html:has(dialog[open])) {
+    overflow: hidden;
+}
+
+.dialog {
+    width: calc(100% - 48px);
+    max-width: 1000px;
+    max-height: calc(100dvh - 48px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #F4F4F4;
+    color: #1E2226;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+}
+
+.dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.dialog::backdrop {
+    background: rgba(30, 34, 38, 0.6);
+}
+
+/* Encabezado */
+
+.header {
+    flex: none;
+    padding: 36px 48px 24px;
+    border-bottom: 1px solid #1E2226;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.headings {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    color: #00798A;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.accent {
+    color: #00798A;
+}
+
+.close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin-top: 2px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1E2226;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #00798A;
+}
+
+.close:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+/* Cuerpo y pie */
+
+.body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 48px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.footer {
+    flex: none;
+    padding: 20px 48px;
+    border-top: 1px solid #DADDE0;
+}
+
+/* Asa y eyebrow por vista */
+
+.top {
+    flex: none;
+}
+
+.handle,
+.eyebrowMobile {
+    display: none;
+}
+
+/* Animaciones de entrada */
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+}
+
+.dialog[open] {
+    animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.dialog[open]::backdrop {
+    animation: fade 0.3s ease backwards;
+}
+
+/* Hoja inferior (Registrar viaje · Móvil, 390×844) */
+
+@media (max-width: 640px) {
+    .dialog {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 24px);
+        margin: auto 0 0;
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s ease;
+    }
+
+    .top {
+        touch-action: none;
+        user-select: none;
+    }
+
+    .dialog[open] {
+        animation: slideUp 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    .handle {
+        display: block;
+        width: 40px;
+        height: 4px;
+        margin: 10px auto 0;
+        border-radius: 2px;
+        background: #B8BDC2;
+    }
+
+    .eyebrowDesktop {
+        display: none;
+    }
+
+    .eyebrowMobile {
+        display: inline;
+    }
+
+    .header {
+        padding: 18px 24px 16px;
+        gap: 16px;
+    }
+
+    .headings {
+        gap: 4px;
+    }
+
+    .eyebrow {
+        font-size: 13px;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+
+    .close {
+        margin-top: 0;
+    }
+
+    .body {
+        padding: 0 24px;
+    }
+
+    .footer {
+        padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialog[open],
+    .dialog[open]::backdrop {
+        animation: none;
+    }
+
+    .dialog {
+        transition: none;
+    }
+}

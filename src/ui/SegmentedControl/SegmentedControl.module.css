@@ -1,0 +1,63 @@
+.fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 13px;
+    color: #4F555B;
+}
+
+.group {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+}
+
+.option {
+    position: relative;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid #1E2226;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1E2226;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.option + .option {
+    border-left: 0;
+}
+
+.option:has(.radio:checked) {
+    background: #1E2226;
+    color: #FFFFFF;
+}
+
+.option:has(.radio:focus-visible) {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+    z-index: 1;
+}
+
+.radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.icon {
+    display: flex;
+}

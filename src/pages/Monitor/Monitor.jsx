@@ -1,13 +1,15 @@
 import { useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
-import { normalizarTexto } from "../../helpers"
+import { calcularIva, normalizarTexto } from "../../helpers"
+import { useToastStore } from "../../stores"
 import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
+import { RegistrarViajeModal } from "./Components/RegistrarViajeModal"
 import { ViajesTabla } from "./Components/ViajesTabla"
 import { ViajesTarjetas } from "./Components/ViajesTarjetas"
 import styles from "./Monitor.module.css"
-import { viajes } from "./viajes.data"
+import { viajes as viajesIniciales } from "./viajes.data"
 
 const validationSchema = Yup.object({
     Destino: Yup.string().max(100, "El destino no puede tener más de 100 caracteres")
@@ -19,6 +21,9 @@ export function Monitor() {
     const [pagina, setPagina] = useState(1)
     const [filasPorPagina, setFilasPorPagina] = useState(10)
     const [abierto, setAbierto] = useState(null)
+    const [viajes, setViajes] = useState(viajesIniciales)
+    const [modalAbierto, setModalAbierto] = useState(false)
+    const mostrarToast = useToastStore((state) => state.mostrarToast)
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -50,6 +55,33 @@ export function Monitor() {
         setPagina(1)
     }
 
+    const registrarViaje = (values) => {
+        const importe = Number(values.Importe)
+        const nuevoViaje = {
+            id: Math.max(0, ...viajes.map((viaje) => viaje.id)) + 1,
+            origen: values.Origen.trim(),
+            destino: values.Destino.trim(),
+            fechaViaje: values.FechaViaje,
+            importe,
+            iva: values.Facturar ? calcularIva(importe) : 0,
+            tipoPago: values.TipoPago,
+            chofer: values.Chofer,
+            camion: values.Camion,
+            contenedor: values.Contenedor.trim().toUpperCase(),
+            cliente: values.Cliente,
+            timbrado: values.Facturar ? "pendiente" : "no_aplica",
+            fechaPago: null,
+            pagado: false
+        }
+
+        // Limpiar el buscador y volver a la página 1 garantiza que el viaje nuevo se vea primero
+        setViajes([nuevoViaje, ...viajes])
+        formik.resetForm()
+        setPagina(1)
+        setModalAbierto(false)
+        mostrarToast(`Viaje ${nuevoViaje.id} registrado.`)
+    }
+
     return (
         <div className={styles.page}>
             <div className={styles.titleRow}>
@@ -60,7 +92,7 @@ export function Monitor() {
                         <span className={`${styles.accent} ${styles.animPop} ${styles.d7}`}>.</span>
                     </h1>
                 </div>
-                <Button disabled className={`${styles.newButton} ${styles.animRise} ${styles.d4}`}>
+                <Button onClick={() => setModalAbierto(true)} className={`${styles.newButton} ${styles.animRise} ${styles.d4}`}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" />
                     </svg>
@@ -142,6 +174,12 @@ export function Monitor() {
                     </div>
                 )}
             </div>
+
+            <RegistrarViajeModal
+                open={modalAbierto}
+                onClose={() => setModalAbierto(false)}
+                onRegistrar={registrarViaje}
+            />
         </div>
     )
 }

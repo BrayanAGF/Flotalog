@@ -1,0 +1,32 @@
+.wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.box {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1.5px solid #1E2226;
+    border-radius: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.box:checked {
+    background: #1E2226 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.box:focus-visible {
+    outline: 2px solid #00798A;
+    outline-offset: 3px;
+}
+
+.label {
+    font-size: 15px;
+    color: #1E2226;
+    cursor: pointer;
+}
