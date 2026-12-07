@@ -42,3 +42,22 @@ export function PanelGastos({ desglose, totalGastos, totalViaje, utilidad, marge
         </div>
     )
 }
+
+// Totales de la vista móvil, sobre la barra y la lista
+export function ResumenGastosMovil({ desglose, totalGastos, utilidad, margen }) {
+    return (
+        <>
+            <div className={styles.resumenMovil}>
+                <div className={styles.resumenDato}>
+                    <span>Total de gastos</span>
+                    <span>{formatearMoneda(totalGastos)}</span>
+                </div>
+                <div className={`${styles.resumenDato} ${styles.resumenDatoDerecha}`}>
+                    <span>Utilidad · {formatearPorcentaje(margen)}</span>
+                    <span className={utilidad < 0 ? styles.negativo : undefined}>{formatearMoneda(utilidad)}</span>
+                </div>
+            </div>
+            <BarraGastos desglose={desglose} totalGastos={totalGastos} />
+        </>
+    )
+}

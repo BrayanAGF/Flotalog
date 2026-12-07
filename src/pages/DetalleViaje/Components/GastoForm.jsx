@@ -40,7 +40,8 @@ function Obligatorio({ children }) {
     return <>{children} <span className={styles.obligatorio}>*</span></>
 }
 
-export function GastoForm({ onAgregar }) {
+// variante "linea": formulario en una fila (escritorio). "hoja": dentro del Modal "Nuevo gasto" (móvil)
+export function GastoForm({ onAgregar, variante = "linea" }) {
     const idBase = useId()
     const formRef = useRef(null)
 
@@ -78,7 +79,7 @@ export function GastoForm({ onAgregar }) {
     const { values, errors } = formik
 
     return (
-        <form ref={formRef} className={styles.formulario} onSubmit={enviar} noValidate>
+        <form ref={formRef} className={`${styles.formulario} ${variante === "hoja" ? styles.formularioHoja : styles.soloEscritorio}`} onSubmit={enviar} noValidate>
             <Select
                 id={`${idBase}-concepto`}
                 name="Concepto"

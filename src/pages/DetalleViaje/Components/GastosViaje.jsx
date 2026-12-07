@@ -5,14 +5,18 @@ import { Button, Modal } from "../../../ui"
 import detalleStyles from "../DetalleViaje.module.css"
 import { GastoForm } from "./GastoForm"
 import styles from "./GastosViaje.module.css"
-import { PanelGastos } from "./PanelGastos"
+import { ListaGastosMovil } from "./ListaGastosMovil"
+import { PanelGastos, ResumenGastosMovil } from "./PanelGastos"
 import { TablaGastos } from "./TablaGastos"
 
 export function GastosViaje({ viaje }) {
     const [gastos, setGastos] = useState([])
     const [ultimoAgregado, setUltimoAgregado] = useState(null)
     const [porEliminar, setPorEliminar] = useState(null)
-    const listaRef = useRef(null)
+    const [hojaAbierta, setHojaAbierta] = useState(false)
+    // La tabla (escritorio) y la lista (móvil) existen las dos; solo una se ve según el ancho
+    const tablaRef = useRef(null)
+    const listaMovilRef = useRef(null)
     const enfocarListaRef = useRef(false)
     const mostrarToast = useToastStore((state) => state.mostrarToast)
 
@@ -21,6 +25,11 @@ export function GastosViaje({ viaje }) {
         setGastos([...gastos, { id, ...datos }])
         setUltimoAgregado(id)
         mostrarToast("Gasto agregado.")
+    }
+
+    const agregarDesdeHoja = (datos) => {
+        agregarGasto(datos)
+        setHojaAbierta(false)
     }
 
     const cancelarEliminar = () => setPorEliminar(null)
@@ -37,7 +46,9 @@ export function GastosViaje({ viaje }) {
     useEffect(() => {
         if (!enfocarListaRef.current) return
         enfocarListaRef.current = false
-        listaRef.current?.focus()
+        // Una caja oculta con display: none no tiene offsetParent
+        const lista = [tablaRef.current, listaMovilRef.current].find((elemento) => elemento?.offsetParent)
+        lista?.focus()
     })
 
     // Por fecha ascendente; a igual fecha, en orden de captura. Las fechas ISO se comparan como texto
@@ -52,7 +63,7 @@ export function GastosViaje({ viaje }) {
     return (
         <section
             id="seccion-gastos"
-            className={`${detalleStyles.section} ${detalleStyles.animRise} ${detalleStyles.d6}`}
+            className={`${detalleStyles.section} ${detalleStyles.seccionGastos} ${detalleStyles.animRise} ${detalleStyles.d6}`}
             aria-labelledby="gastos-viaje-titulo"
         >
             <div className={detalleStyles.sectionSide}>
@@ -63,9 +74,9 @@ export function GastosViaje({ viaje }) {
             <div className={styles.body}>
                 <GastoForm onAgregar={agregarGasto} />
 
-                <div className={styles.contenido}>
+                <div className={`${styles.contenido} ${styles.soloEscritorio}`}>
                     <TablaGastos
-                        ref={listaRef}
+                        ref={tablaRef}
                         gastos={gastosOrdenados}
                         ultimoAgregado={ultimoAgregado}
                         onEliminar={setPorEliminar}
@@ -78,7 +89,27 @@ export function GastosViaje({ viaje }) {
                         margen={margen}
                     />
                 </div>
+
+                <div className={styles.soloMovil}>
+                    <ResumenGastosMovil
+                        desglose={desglose}
+                        totalGastos={totalGastos}
+                        utilidad={utilidad}
+                        margen={margen}
+                    />
+                    <ListaGastosMovil ref={listaMovilRef} gastos={gastosOrdenados} onEliminar={setPorEliminar} />
+                    <Button className={styles.botonAgregarMovil} onClick={() => setHojaAbierta(true)}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Agregar gasto
+                    </Button>
+                </div>
             </div>
+
+            <Modal open={hojaAbierta} onClose={() => setHojaAbierta(false)} title="Nuevo gasto">
+                <GastoForm variante="hoja" onAgregar={agregarDesdeHoja} />
+            </Modal>
 
             <Modal
                 open={porEliminar !== null}
