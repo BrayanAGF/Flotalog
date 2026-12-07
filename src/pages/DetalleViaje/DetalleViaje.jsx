@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router"
 import { useViajesStore } from "../../stores"
 import { DatosViaje } from "./Components/DatosViaje"
 import { EncabezadoViaje } from "./Components/EncabezadoViaje"
+import { GastosViaje } from "./Components/GastosViaje"
 import styles from "./DetalleViaje.module.css"
 
 export function DetalleViaje() {
@@ -23,6 +24,7 @@ export function DetalleViaje() {
         <div className={styles.page}>
             <EncabezadoViaje viaje={viaje} />
             <DatosViaje viaje={viaje} />
+            <GastosViaje key={viaje.id} viaje={viaje} />
         </div>
     )
 }
