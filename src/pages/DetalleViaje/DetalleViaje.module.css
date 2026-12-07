@@ -105,6 +105,146 @@
     color: #1E2226;
 }
 
+/* Sección "Datos del viaje" */
+
+.section {
+    padding-top: 32px;
+    border-top: 1px solid #1E2226;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+}
+
+.sectionSide {
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4F555B;
+}
+
+.sectionSide p {
+    margin: 0;
+}
+
+.sectionTitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1E2226;
+}
+
+.sectionBody {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 40px;
+}
+
+.fields {
+    flex: 1 1 460px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 24px 32px;
+}
+
+/* En escritorio los dos grupos se funden en la cuadrícula de 3 columnas */
+.fieldsMain,
+.fieldsStatus {
+    display: contents;
+}
+
+.kv {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.kv > span:first-child {
+    font-size: 12px;
+    color: #5C6268;
+}
+
+.kv > span:last-child {
+    font-size: 17px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.containerCode {
+    letter-spacing: 0.02em;
+}
+
+.payType {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Dos clases para ganarle a .chip de EstadoViaje sin depender del orden de los CSS */
+.kv .chipDetalle {
+    font-size: 14px;
+}
+
+.charge {
+    flex: 0 1 300px;
+    min-width: 260px;
+    align-self: start;
+    padding: 20px 22px;
+    background: #E9EBEC;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.chargeTitle {
+    font-size: 12px;
+    color: #4F555B;
+}
+
+.sum {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+    color: #4F555B;
+}
+
+.sum > span:last-child {
+    color: #1E2226;
+}
+
+.chargeDivider {
+    height: 1px;
+    background: #1E2226;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.total > span:first-child {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.total > span:last-child {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
 /* Viaje no encontrado */
 
 .notFound {
@@ -145,6 +285,7 @@
 
 .d3 { animation-delay: 0.45s; }
 .d4 { animation-delay: 0.6s; }
+.d5 { animation-delay: 0.75s; }
 .d6 { animation-delay: 0.9s; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -152,5 +293,162 @@
     .animRise,
     .animPop {
         animation: none;
+    }
+}
+
+/* Vista de escritorio / móvil */
+
+@media (min-width: 641px) {
+    .mobileOnly {
+        display: none;
+    }
+}
+
+/* Vista móvil (Detalle de viaje · Móvil, 390×844, pestaña "Resumen") */
+
+@media (max-width: 640px) {
+    .desktopOnly {
+        display: none;
+    }
+
+    .page {
+        gap: 20px;
+    }
+
+    /* El encabezado se aplana para que los botones puedan ir al final de la página */
+    .header,
+    .titleRow {
+        display: contents;
+    }
+
+    .topBar {
+        margin: -8px -12px -4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+    }
+
+    .topBarBack {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #1E2226;
+    }
+
+    .topBarBack:hover {
+        color: #00798A;
+    }
+
+    .topBarBack:focus-visible {
+        outline: 2px solid #00798A;
+        outline-offset: -2px;
+    }
+
+    .topBarSpacer {
+        width: 44px;
+        flex: none;
+    }
+
+    .headline {
+        flex: none;
+        font-size: 40px;
+    }
+
+    .origin {
+        margin-bottom: 4px;
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: 0;
+        color: #5C6268;
+    }
+
+    .origin .arrow {
+        color: inherit;
+    }
+
+    .actions {
+        order: 1;
+        margin-bottom: 0;
+        flex-wrap: nowrap;
+    }
+
+    .actions .actionButton {
+        flex: 1;
+        min-width: 0;
+        padding: 0 20px;
+    }
+
+    .actions .actionButtonOutline {
+        padding: 0 18px;
+    }
+
+    .actions .actionButton svg {
+        display: none;
+    }
+
+    .section {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .sectionSide {
+        display: none;
+    }
+
+    .sectionBody {
+        flex: 1 1 100%;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 22px;
+    }
+
+    .fields {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .fieldsMain {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+    }
+
+    .fieldsStatus {
+        padding-top: 16px;
+        border-top: 1px dashed #CDD1D5;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .kv {
+        gap: 2px;
+    }
+
+    .kv > span:last-child {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+    .charge {
+        flex: none;
+        min-width: 0;
+        padding: 18px 20px;
+        gap: 10px;
+    }
+
+    .chargeTitle {
+        display: none;
+    }
+
+    .total > span:last-child {
+        font-size: 24px;
     }
 }
