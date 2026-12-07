@@ -7,7 +7,7 @@ export function Login() {
     const token = useAuthStore((state) => state.token)
 
     if (token) {
-        return <Navigate to="/inicio" replace />
+        return <Navigate to="/monitor" replace />
     }
 
     return (

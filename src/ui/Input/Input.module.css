@@ -43,6 +43,19 @@
     padding-right: 64px;
 }
 
+.fieldWithIcon {
+    padding-left: 30px;
+}
+
+.icon {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    display: flex;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
 .action {
     position: absolute;
     right: 0;
