@@ -1,0 +1,154 @@
+.required {
+    color: #00798A;
+}
+
+/* Secciones: columna de título y descripción + tres columnas de campos */
+
+.section {
+    padding: 32px 0 28px;
+    border-bottom: 1px solid #DADDE0;
+    display: grid;
+    grid-template-columns: 188px repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px 32px;
+}
+
+.section:first-child {
+    padding-top: 36px;
+}
+
+.section:last-child {
+    padding-bottom: 44px;
+    border-bottom: 0;
+}
+
+.sectionHead {
+    padding-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sectionTitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.sectionText {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4F555B;
+}
+
+/* Cobro: cliente e importe arriba, tipo de pago y facturar abajo, resumen a la derecha */
+
+.sectionCobro .sectionHead {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+}
+
+.cliente {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.importe {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.tipoPago {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+}
+
+.facturar {
+    grid-column: 2 / span 2;
+    grid-row: 3;
+}
+
+.resumen {
+    grid-column: 4;
+    grid-row: 1 / span 3;
+    margin: 0;
+    padding: 24px 22px;
+    background: #E7E9EB;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.resumenTitle {
+    font-size: 12px;
+    color: #4F555B;
+}
+
+.resumenRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    color: #4F555B;
+}
+
+.resumenRow dt {
+    margin: 0;
+}
+
+.resumenRow dd {
+    margin: 0;
+    color: #1E2226;
+}
+
+.resumenMuted dd {
+    color: #7A8086;
+}
+
+.resumenTotal {
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid #1E2226;
+    color: #1E2226;
+}
+
+.resumenTotal dd {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Pie */
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.note {
+    font-size: 13px;
+    color: #4F555B;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+}
+
+.actions .footerButton {
+    height: 52px;
+    padding: 0 24px;
+    gap: 12px;
+    justify-content: center;
+}
+
+.actions .cancelButton {
+    border: 1px solid #1E2226;
+    background: #FFFFFF;
+    color: #1E2226;
+}

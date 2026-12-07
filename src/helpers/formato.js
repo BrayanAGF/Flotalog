@@ -12,3 +12,11 @@ export function formatearFecha(iso) {
     const [anio, mes, dia] = iso.slice(0, 10).split("-")
     return `${dia}/${mes}/${anio}`
 }
+
+// Arma la fecha con los valores locales; toISOString() usa UTC y por la noche da el día siguiente
+export function obtenerFechaHoy() {
+    const hoy = new Date()
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0")
+    const dia = String(hoy.getDate()).padStart(2, "0")
+    return `${hoy.getFullYear()}-${mes}-${dia}`
+}

@@ -2,8 +2,9 @@ import { useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { normalizarTexto } from "../../helpers"
-import { Button, Checkbox, Input, Modal, SegmentedControl, Select } from "../../ui"
+import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
+import { RegistrarViajeModal } from "./Components/RegistrarViajeModal"
 import { ViajesTabla } from "./Components/ViajesTabla"
 import { ViajesTarjetas } from "./Components/ViajesTarjetas"
 import styles from "./Monitor.module.css"
@@ -20,7 +21,6 @@ export function Monitor() {
     const [filasPorPagina, setFilasPorPagina] = useState(10)
     const [abierto, setAbierto] = useState(null)
     const [modalAbierto, setModalAbierto] = useState(false)
-    const [pruebaTipoPago, setPruebaTipoPago] = useState("transferencia") // Temporal (Paso 4)
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -145,41 +145,12 @@ export function Monitor() {
                 )}
             </div>
 
-            <Modal
+            <RegistrarViajeModal
                 open={modalAbierto}
                 onClose={() => setModalAbierto(false)}
-                eyebrow="Operación · Nuevo registro"
-                eyebrowMobile="Nuevo registro"
-                title="Registrar viaje"
-                footer={<Button onClick={() => setModalAbierto(false)}>Cancelar</Button>}
-            >
-                {/* Cuerpo de prueba temporal (Paso 1); el Paso 6 lo reemplaza por el formulario */}
-                <div style={{ padding: "32px 0", display: "flex", flexDirection: "column", gap: 24 }}>
-                    <Input id="prueba-destino" name="PruebaDestino" label="Destino" placeholder="Ciudad de destino" data-autofocus />
-                    <Select
-                        id="prueba-chofer"
-                        name="PruebaChofer"
-                        label="Chofer"
-                        placeholder="Selecciona chofer"
-                        options={[{ value: "Jaime Godínez", label: "Jaime Godínez" }, { value: "Luis Pérez", label: "Luis Pérez" }]}
-                        error="Selecciona un chofer"
-                    />
-                    <SegmentedControl
-                        name="PruebaTipoPago"
-                        legend="Tipo de pago"
-                        value={pruebaTipoPago}
-                        onChange={(event) => setPruebaTipoPago(event.target.value)}
-                        options={[
-                            { value: "transferencia", label: "Transferencia" },
-                            { value: "efectivo", label: "Efectivo" }
-                        ]}
-                    />
-                    <Checkbox id="prueba-facturar" name="PruebaFacturar" label="Facturar este viaje (genera timbrado e IVA)" defaultChecked />
-                    {Array.from({ length: 12 }, (_, i) => (
-                        <p key={i}>Contenido de prueba para verificar el scroll interno del modal.</p>
-                    ))}
-                </div>
-            </Modal>
+                // Temporal (Paso 6): el alta en la lista llega en el Paso 9
+                onRegistrar={() => setModalAbierto(false)}
+            />
         </div>
     )
 }
