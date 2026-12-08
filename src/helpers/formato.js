@@ -30,3 +30,11 @@ const formatoPorcentaje = new Intl.NumberFormat("es-MX", {
 export function formatearPorcentaje(fraccion) {
     return `${formatoPorcentaje.format(fraccion * 100)}%`
 }
+
+// Separadores de es-MX con decimales fijos: (2.5333, 2) → "2.53"
+export function formatearNumero(numero, decimales = 0) {
+    return numero.toLocaleString("es-MX", {
+        minimumFractionDigits: decimales,
+        maximumFractionDigits: decimales
+    })
+}

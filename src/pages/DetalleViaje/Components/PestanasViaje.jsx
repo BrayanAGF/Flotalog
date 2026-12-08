@@ -3,7 +3,8 @@ import styles from "../DetalleViaje.module.css"
 
 const PESTANAS = [
     { seccion: "resumen", label: "Resumen", panel: "seccion-resumen" },
-    { seccion: "gastos", label: "Gastos", panel: "seccion-gastos" }
+    { seccion: "gastos", label: "Gastos", panel: "seccion-gastos" },
+    { seccion: "rendimiento", label: "Rendimiento", panel: "seccion-rendimiento" }
 ]
 
 // Pestañas del detalle móvil. A más de 640px se ocultan y se ven todas las secciones

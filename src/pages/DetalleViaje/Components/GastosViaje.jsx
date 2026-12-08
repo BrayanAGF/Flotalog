@@ -9,8 +9,7 @@ import { ListaGastosMovil } from "./ListaGastosMovil"
 import { PanelGastos, ResumenGastosMovil } from "./PanelGastos"
 import { TablaGastos } from "./TablaGastos"
 
-export function GastosViaje({ viaje }) {
-    const [gastos, setGastos] = useState([])
+export function GastosViaje({ viaje, gastos, setGastos }) {
     const [ultimoAgregado, setUltimoAgregado] = useState(null)
     const [porEliminar, setPorEliminar] = useState(null)
     const [hojaAbierta, setHojaAbierta] = useState(false)

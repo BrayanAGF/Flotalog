@@ -1,0 +1,339 @@
+/* Sección "Rendimiento" (escritorio) */
+
+.body {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Estado sin lecturas */
+
+.vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.vacio p {
+    margin: 0;
+    font-size: 14px;
+    color: #4F555B;
+}
+
+/* Botón con borde (.btn-o del diseño). Dos clases para ganarle a la base de Button */
+.body .botonBorde {
+    height: 48px;
+    padding: 0 22px;
+    border: 1px solid #1E2226;
+    background: transparent;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #1E2226;
+    white-space: nowrap;
+}
+
+.body .botonBorde:hover {
+    background: #DFE2E4;
+    color: #1E2226;
+}
+
+/* Botón sólido (.btn del diseño). Solo está en el formulario, que en móvil vive en el Modal, fuera de .body */
+.formulario .botonSolido {
+    height: 48px;
+    padding: 0 24px;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.formulario .botonSolido:hover {
+    background: #00798A;
+}
+
+/* Formulario de lecturas en línea */
+
+.formulario {
+    padding: 20px 22px;
+    background: #E9EBEC;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px 28px;
+}
+
+.obligatorio {
+    color: #00798A;
+}
+
+.pieFormulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.vistaPrevia {
+    font-size: 14px;
+    color: #4F555B;
+    font-variant-numeric: tabular-nums;
+}
+
+.vistaPrevia b {
+    font-weight: 600;
+    color: #1E2226;
+}
+
+.accionesFormulario {
+    display: flex;
+    gap: 12px;
+}
+
+/* Vista con las lecturas guardadas */
+
+.vista {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    font-variant-numeric: tabular-nums;
+}
+
+.celdas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.celda {
+    min-width: 0;
+    padding: 18px 20px 20px;
+    border-top: 1px solid #CDD1D5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.celdaResaltada {
+    border-top-color: #00798A;
+    background: #E3EEEF;
+}
+
+.celdaEtiqueta {
+    font-size: 12px;
+    color: #4F555B;
+}
+
+.celdaValor {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.unidad {
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #4F555B;
+}
+
+.filaRendimiento {
+    padding-top: 28px;
+    border-top: 1px solid #1E2226;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+}
+
+.rendimiento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rendimientoEtiqueta {
+    font-size: 13px;
+    color: #4F555B;
+}
+
+.rendimientoValor {
+    font-size: 72px;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+.rendimientoUnidad {
+    margin-left: 8px;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #4F555B;
+}
+
+.formula,
+.nota {
+    margin: 0;
+    font-size: 13px;
+    color: #5C6268;
+}
+
+.metricas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, auto));
+    gap: 16px 40px;
+}
+
+.metrica {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metrica > span:first-child {
+    font-size: 12px;
+    color: #5C6268;
+}
+
+.metrica > span:last-child {
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+/* Formulario en la hoja "Lecturas" (móvil): campos en dos columnas, vista previa debajo y "Guardar lecturas" a todo el ancho */
+
+.formulario.formularioHoja {
+    padding: 0 0 24px;
+    background: transparent;
+    gap: 14px;
+}
+
+.formularioHoja .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.formularioHoja .pieFormulario {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.formularioHoja .botonSolido {
+    width: 100%;
+}
+
+/* Vista de escritorio / móvil */
+
+.soloMovil {
+    display: none;
+}
+
+/* Vista móvil (Detalle de viaje · Móvil, 390×844, pestaña "Rendimiento") */
+
+.vacioMovil {
+    margin: 0;
+    font-size: 14px;
+    color: #4F555B;
+}
+
+.rendimientoMovil {
+    padding: 12px 0 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.rendimientoValorMovil {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+.rendimientoUnidadMovil {
+    margin-left: 6px;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #4F555B;
+}
+
+.lista {
+    border-top: 1px solid #1E2226;
+}
+
+.fila {
+    padding: 14px 0;
+    border-bottom: 1px solid #DADDE0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.filaEtiqueta {
+    font-size: 14px;
+    color: #4F555B;
+}
+
+.filaValor {
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.filaUnidad {
+    margin-left: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #5C6268;
+}
+
+/* A todo el ancho del panel del layout, que en móvil tiene 24px a los lados */
+.filaResaltada {
+    margin: 0 -24px;
+    padding: 14px 24px;
+    border-bottom-color: #00798A;
+    background: #E3EEEF;
+}
+
+.filaResaltada .filaEtiqueta {
+    color: #1E2226;
+}
+
+.filaResaltada .filaValor {
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .soloEscritorio {
+        display: none;
+    }
+
+    .soloMovil {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .soloMovil .botonBorde {
+        width: 100%;
+    }
+}

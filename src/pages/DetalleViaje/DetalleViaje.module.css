@@ -287,6 +287,7 @@
 .d4 { animation-delay: 0.6s; }
 .d5 { animation-delay: 0.75s; }
 .d6 { animation-delay: 0.9s; }
+.d7 { animation-delay: 1.05s; }
 
 @media (prefers-reduced-motion: reduce) {
     .animFade,
@@ -496,8 +497,13 @@
 
     /* Clases y no ids: CSS Modules también renombra los ids, que no coincidirían con los del JSX */
     .page[data-seccion="resumen"] .seccionGastos,
+    .page[data-seccion="resumen"] .seccionRendimiento,
     .page[data-seccion="gastos"] .seccionResumen,
-    .page[data-seccion="gastos"] .actions {
+    .page[data-seccion="gastos"] .actions,
+    .page[data-seccion="gastos"] .seccionRendimiento,
+    .page[data-seccion="rendimiento"] .seccionResumen,
+    .page[data-seccion="rendimiento"] .actions,
+    .page[data-seccion="rendimiento"] .seccionGastos {
         display: none;
     }
 }

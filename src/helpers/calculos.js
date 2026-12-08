@@ -15,3 +15,16 @@ export function desglosarGastos(gastos) {
         .map(([concepto, total]) => ({ concepto, total: Math.round(total * 100) / 100 }))
         .sort((a, b) => b.total - a.total)
 }
+
+// No redondea; el redondeo lo hace el formato al mostrar
+export function calcularRendimiento({ kmInicial, kmFinal, litros, peso }, totalDiesel) {
+    const kmRecorridos = kmFinal - kmInicial
+
+    return {
+        kmRecorridos,
+        kmPorLitro: kmRecorridos / litros,
+        litrosPorKm: litros / kmRecorridos,
+        costoPorKm: totalDiesel / kmRecorridos,
+        toneladasKmPorLitro: peso === null ? null : (peso / 1000) * kmRecorridos / litros
+    }
+}

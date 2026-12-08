@@ -1,6 +1,6 @@
 # SPEC 06 — Detalle de viaje: rendimiento
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 04, SPEC 05
 > **Fecha:** 2026-12-07
 > **Objetivo:** Agregar al detalle de viaje la sección "Rendimiento", donde se capturan y editan las lecturas del viaje (kilometraje, litros de diésel y peso) y se muestran el km/L y sus métricas derivadas, y en móvil la pestaña "Rendimiento", según los diseños `Detalle de viaje · Web` y `Detalle de viaje · Móvil`.

@@ -1,3 +1,3 @@
-export { calcularIva, desglosarGastos } from "./calculos"
-export { formatearFecha, formatearMoneda, formatearPorcentaje, obtenerFechaHoy } from "./formato"
+export { calcularIva, calcularRendimiento, desglosarGastos } from "./calculos"
+export { formatearFecha, formatearMoneda, formatearNumero, formatearPorcentaje, obtenerFechaHoy } from "./formato"
 export { normalizarTexto, obtenerIniciales } from "./texto"

@@ -304,7 +304,7 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                             options={opcionesTipoPago}
                         />
                     </div>
-                    <div className={styles.facturar}>
+                   {/*  <div className={styles.facturar}>
                         <Checkbox
                             id="Facturar"
                             name="Facturar"
@@ -312,7 +312,7 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                             checked={values.Facturar}
                             onChange={formik.handleChange}
                         />
-                    </div>
+                    </div> */}
                     <dl className={styles.resumen} aria-label="Resumen">
                         <span className={styles.resumenTitle} aria-hidden="true">Resumen</span>
                         <div className={styles.resumenRow}>
@@ -327,10 +327,10 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                             <dt>Total</dt>
                             <dd>{formatearMoneda(total)}</dd>
                         </div>
-                        <div className={styles.resumenRow}>
+                        {/* <div className={styles.resumenRow}>
                             <dt>Timbrado</dt>
                             <dd><ChipTimbrado timbrado={timbrado} /></dd>
-                        </div>
+                        </div> */}
                     </dl>
                 </section>
             </form>
