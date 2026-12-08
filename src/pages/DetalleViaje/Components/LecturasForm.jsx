@@ -60,7 +60,8 @@ function Obligatorio({ children }) {
     return <>{children} <span className={styles.obligatorio}>*</span></>
 }
 
-export function LecturasForm({ lecturas, onGuardar, onCancelar }) {
+// variante "linea": formulario en línea (escritorio), con "Cancelar". "hoja": dentro del Modal "Lecturas" (móvil), sin "Cancelar"
+export function LecturasForm({ lecturas, onGuardar, onCancelar, variante = "linea" }) {
     const idBase = useId()
     const formRef = useRef(null)
 
@@ -84,10 +85,10 @@ export function LecturasForm({ lecturas, onGuardar, onCancelar }) {
         }
     })
 
-    // Al abrir el formulario, el foco va a Kilometraje inicial
+    // Al abrir el formulario en línea, el foco va a Kilometraje inicial. En la hoja el foco lo maneja el Modal
     useEffect(() => {
-        formRef.current.elements.namedItem("KmInicial").focus()
-    }, [])
+        if (variante === "linea") formRef.current.elements.namedItem("KmInicial").focus()
+    }, [variante])
 
     const enviar = async (event) => {
         event.preventDefault()
@@ -106,7 +107,7 @@ export function LecturasForm({ lecturas, onGuardar, onCancelar }) {
     const vistaPrevia = calcularVistaPrevia(values)
 
     return (
-        <form ref={formRef} className={styles.formulario} onSubmit={enviar} noValidate>
+        <form ref={formRef} className={variante === "hoja" ? `${styles.formulario} ${styles.formularioHoja}` : styles.formulario} onSubmit={enviar} noValidate>
             <div className={styles.campos}>
                 <Input
                     id={`${idBase}-km-inicial`}
@@ -159,7 +160,7 @@ export function LecturasForm({ lecturas, onGuardar, onCancelar }) {
                     Recorridos: <b>{vistaPrevia.km} km</b> · Rendimiento: <b>{vistaPrevia.kmPorLitro} km/L</b>
                 </span>
                 <div className={styles.accionesFormulario}>
-                    <Button className={styles.botonBorde} onClick={onCancelar}>Cancelar</Button>
+                    {variante === "linea" && <Button className={styles.botonBorde} onClick={onCancelar}>Cancelar</Button>}
                     <Button type="submit" className={styles.botonSolido}>Guardar lecturas</Button>
                 </div>
             </div>
