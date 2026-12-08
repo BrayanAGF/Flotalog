@@ -1,0 +1,215 @@
+/* Sección "Rendimiento" (escritorio) */
+
+.body {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Estado sin lecturas */
+
+.vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.vacio p {
+    margin: 0;
+    font-size: 14px;
+    color: #4F555B;
+}
+
+/* Botón con borde (.btn-o del diseño). Dos clases para ganarle a la base de Button */
+.body .botonBorde {
+    height: 48px;
+    padding: 0 22px;
+    border: 1px solid #1E2226;
+    background: transparent;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #1E2226;
+    white-space: nowrap;
+}
+
+.body .botonBorde:hover {
+    background: #DFE2E4;
+    color: #1E2226;
+}
+
+/* Botón sólido (.btn del diseño) */
+.body .botonSolido {
+    height: 48px;
+    padding: 0 24px;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.body .botonSolido:hover {
+    background: #00798A;
+}
+
+/* Formulario de lecturas en línea */
+
+.formulario {
+    padding: 20px 22px;
+    background: #E9EBEC;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px 28px;
+}
+
+.obligatorio {
+    color: #00798A;
+}
+
+.pieFormulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.vistaPrevia {
+    font-size: 14px;
+    color: #4F555B;
+    font-variant-numeric: tabular-nums;
+}
+
+.vistaPrevia b {
+    font-weight: 600;
+    color: #1E2226;
+}
+
+.accionesFormulario {
+    display: flex;
+    gap: 12px;
+}
+
+/* Vista con las lecturas guardadas */
+
+.vista {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    font-variant-numeric: tabular-nums;
+}
+
+.celdas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.celda {
+    min-width: 0;
+    padding: 18px 20px 20px;
+    border-top: 1px solid #CDD1D5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.celdaResaltada {
+    border-top-color: #00798A;
+    background: #E3EEEF;
+}
+
+.celdaEtiqueta {
+    font-size: 12px;
+    color: #4F555B;
+}
+
+.celdaValor {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.unidad {
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #4F555B;
+}
+
+.filaRendimiento {
+    padding-top: 28px;
+    border-top: 1px solid #1E2226;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+}
+
+.rendimiento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rendimientoEtiqueta {
+    font-size: 13px;
+    color: #4F555B;
+}
+
+.rendimientoValor {
+    font-size: 72px;
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+.rendimientoUnidad {
+    margin-left: 8px;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #4F555B;
+}
+
+.formula,
+.nota {
+    margin: 0;
+    font-size: 13px;
+    color: #5C6268;
+}
+
+.metricas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, auto));
+    gap: 16px 40px;
+}
+
+.metrica {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metrica > span:first-child {
+    font-size: 12px;
+    color: #5C6268;
+}
+
+.metrica > span:last-child {
+    font-size: 17px;
+    line-height: 1.3;
+}
