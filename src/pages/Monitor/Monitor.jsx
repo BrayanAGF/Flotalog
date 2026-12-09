@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { calcularIva, normalizarTexto, obtenerMensajeError } from "../../helpers"
-import { listarViajes } from "../../services"
+import { crearViaje, listarViajes } from "../../services"
 import { useToastStore, useViajesStore } from "../../stores"
 import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
@@ -76,31 +76,34 @@ export function Monitor() {
         setPagina(1)
     }
 
-    const registrarViaje = (values) => {
+    // Si falla, avisa y relanza: el modal sigue abierto y conserva lo capturado
+    const registrarViaje = async (values) => {
         const importe = Number(values.Importe)
-        const nuevoViaje = {
-            id: Math.max(0, ...viajes.map((viaje) => viaje.id)) + 1,
+        const datos = {
             origen: values.Origen.trim(),
             destino: values.Destino.trim(),
-            fechaViaje: values.FechaViaje,
+            fecha_inicio: values.FechaViaje,
+            id_chofer: Number(values.Chofer),
+            id_vehiculo: Number(values.Camion),
+            contenedor: values.Contenedor.trim().toUpperCase(),
+            cliente: values.Cliente.trim(),
             importe,
             iva: values.Facturar ? calcularIva(importe) : 0,
-            tipoPago: values.TipoPago,
-            chofer: values.Chofer,
-            camion: values.Camion,
-            contenedor: values.Contenedor.trim().toUpperCase(),
-            cliente: values.Cliente,
-            timbrado: values.Facturar ? "pendiente" : "no_aplica",
-            fechaPago: null,
-            pagado: false
+            tipo_pago: values.TipoPago
         }
 
-        // Limpiar el buscador y volver a la página 1 garantiza que el viaje nuevo se vea primero
-        agregarViaje(nuevoViaje)
-        formik.resetForm()
-        setPagina(1)
-        setModalAbierto(false)
-        mostrarToast(`Viaje ${nuevoViaje.id} registrado.`)
+        try {
+            const viaje = await crearViaje(datos)
+            // Limpiar el buscador y volver a la página 1 garantiza que el viaje nuevo se vea primero
+            agregarViaje(viaje)
+            formik.resetForm()
+            setPagina(1)
+            setModalAbierto(false)
+            mostrarToast(`Viaje ${viaje.id} registrado.`)
+        } catch (error) {
+            mostrarToast(obtenerMensajeError(error))
+            throw error
+        }
     }
 
     return (

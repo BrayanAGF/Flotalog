@@ -136,8 +136,13 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
         validateOnChange: false,
         initialValues: valoresIniciales(),
         validationSchema,
-        onSubmit: (values, { resetForm }) => {
-            onRegistrar(values)
+        onSubmit: async (values, { resetForm }) => {
+            try {
+                await onRegistrar(values)
+            } catch {
+                // Quien registra ya avisó del error; el formulario conserva lo capturado
+                return
+            }
             resetForm({ values: valoresIniciales() })
             setCatalogos(null)
         }
@@ -151,6 +156,8 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
 
     const enviar = async (event) => {
         event.preventDefault()
+        // Enter en un campo también envía: evita un segundo POST mientras el primero sigue en curso
+        if (formik.isSubmitting) return
         const errores = await formik.validateForm()
         const primerCampo = ORDEN_CAMPOS.find((campo) => errores[campo])
 
@@ -171,11 +178,17 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
     const acciones = (
         <div className={styles.actions}>
             <Button className={`${styles.footerButton} ${styles.cancelButton}`} onClick={cerrar}>Cancelar</Button>
-            <Button type="submit" form={formId} disabled={!catalogosListos} className={`${styles.footerButton} ${styles.submitButton}`}>
+            <Button
+                type="submit"
+                form={formId}
+                disabled={!catalogosListos}
+                loading={formik.isSubmitting}
+                className={`${styles.footerButton} ${styles.submitButton}`}
+            >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
-                Registrar viaje
+                {formik.isSubmitting ? "Registrando…" : "Registrar viaje"}
             </Button>
         </div>
     )
