@@ -4,7 +4,7 @@ import { Button } from "../../../ui"
 import styles from "../DetalleViaje.module.css"
 
 export function EncabezadoViaje({ viaje }) {
-    const fecha = formatearFecha(viaje.fechaViaje)
+    const fecha = formatearFecha(viaje.fecha_inicio)
 
     return (
         <div className={styles.header}>

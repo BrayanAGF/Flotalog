@@ -1,9 +1,9 @@
 import { useId, useRef } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
-import { calcularIva, formatearMoneda, obtenerFechaHoy } from "../../../helpers"
+import { calcularIva, formatearMoneda, formatearVehiculo, obtenerFechaHoy } from "../../../helpers"
 import { Button, Checkbox, ChipTimbrado, Input, Modal, SegmentedControl, Select } from "../../../ui"
-import { viajes } from "../viajes.data"
+import { useViajesStore } from "../../../stores"
 import styles from "./RegistrarViajeModal.module.css"
 
 const SOLO_LETRAS = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/
@@ -56,14 +56,11 @@ const valoresIniciales = () => ({
     Facturar: true
 })
 
-const opcionesUnicas = (campo) =>
-    [...new Set(viajes.map((viaje) => viaje[campo]))]
+// Provisional (SPEC 08, paso 3): las listas salen de los viajes cargados hasta conectar los catálogos en el paso 4
+const opcionesUnicas = (viajes, obtenerValor) =>
+    [...new Set(viajes.map(obtenerValor))]
         .sort((a, b) => a.localeCompare(b, "es"))
         .map((valor) => ({ value: valor, label: valor }))
-
-const opcionesChofer = opcionesUnicas("chofer")
-const opcionesCamion = opcionesUnicas("camion")
-const opcionesCliente = opcionesUnicas("cliente")
 
 const opcionesTipoPago = [
     {
@@ -94,6 +91,10 @@ function Obligatorio({ children }) {
 export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
     const formId = useId()
     const formRef = useRef(null)
+    const viajes = useViajesStore((state) => state.viajes)
+    const opcionesChofer = opcionesUnicas(viajes.filter((viaje) => viaje.chofer), (viaje) => viaje.chofer.nombre)
+    const opcionesCamion = opcionesUnicas(viajes.filter((viaje) => viaje.vehiculo), (viaje) => formatearVehiculo(viaje.vehiculo))
+    const opcionesCliente = opcionesUnicas(viajes, (viaje) => viaje.cliente)
 
     const formik = useFormik({
         validateOnBlur: false,

@@ -55,7 +55,7 @@ export function GastosViaje({ viaje, gastos, setGastos }) {
     const desglose = desglosarGastos(gastos)
 
     const totalGastos = gastos.reduce((suma, gasto) => suma + gasto.monto, 0)
-    const totalViaje = viaje.importe + viaje.iva
+    const totalViaje = viaje.costos?.total ?? 0
     const utilidad = totalViaje - totalGastos
     const margen = totalViaje ? utilidad / totalViaje : 0
 

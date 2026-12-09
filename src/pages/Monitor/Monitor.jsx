@@ -1,7 +1,8 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
-import { calcularIva, normalizarTexto } from "../../helpers"
+import { calcularIva, normalizarTexto, obtenerMensajeError } from "../../helpers"
+import { listarViajes } from "../../services"
 import { useToastStore, useViajesStore } from "../../stores"
 import { Button, Input } from "../../ui"
 import { Paginacion } from "./Components/Paginacion"
@@ -22,8 +23,28 @@ export function Monitor() {
     const [abierto, setAbierto] = useState(null)
     const viajes = useViajesStore((state) => state.viajes)
     const agregarViaje = useViajesStore((state) => state.agregarViaje)
+    const establecerViajes = useViajesStore((state) => state.establecerViajes)
+    const [cargando, setCargando] = useState(true)
     const [modalAbierto, setModalAbierto] = useState(false)
     const mostrarToast = useToastStore((state) => state.mostrarToast)
+
+    useEffect(() => {
+        let vigente = true
+        listarViajes()
+            .then((viajesCargados) => {
+                if (vigente) establecerViajes(viajesCargados)
+            })
+            .catch((error) => {
+                if (vigente) mostrarToast(obtenerMensajeError(error))
+            })
+            .finally(() => {
+                if (vigente) setCargando(false)
+            })
+        // Si el Monitor se desmonta antes de responder, se descarta el resultado
+        return () => {
+            vigente = false
+        }
+    }, [establecerViajes, mostrarToast])
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -144,7 +165,7 @@ export function Monitor() {
                     <ViajesTarjetas viajes={viajesPagina} abierto={abierto} onAlternar={alternarTarjeta} />
                 </div>
 
-                {viajesFiltrados.length === 0 && (
+                {!cargando && viajesFiltrados.length === 0 && (
                     <p className={styles.empty}>
                         Ningún viaje coincide con ese destino<span className={styles.accent}>.</span>
                     </p>

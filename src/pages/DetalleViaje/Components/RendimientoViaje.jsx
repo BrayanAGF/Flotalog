@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { formatearVehiculo } from "../../../helpers"
 import { useToastStore } from "../../../stores"
 import { Button, Modal } from "../../../ui"
 import detalleStyles from "../DetalleViaje.module.css"
@@ -49,7 +50,7 @@ export function RendimientoViaje({ viaje, totalDiesel }) {
         >
             <div className={detalleStyles.sectionSide}>
                 <h2 id="rendimiento-viaje-titulo" className={detalleStyles.sectionTitle}>Rendimiento</h2>
-                <p>Lecturas del {viaje.camion} en este viaje.</p>
+                <p>Lecturas del {formatearVehiculo(viaje.vehiculo)} en este viaje.</p>
             </div>
 
             <div className={styles.body}>

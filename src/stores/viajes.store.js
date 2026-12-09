@@ -1,8 +1,8 @@
 import { create } from "zustand"
-// Excepción temporal: los datos de ejemplo viven en Monitor hasta que exista el servicio de viajes
-import { viajes as viajesIniciales } from "../pages/Monitor/viajes.data"
 
+// Viajes con la forma de ViajeEntity del backend; los carga Monitor al montarse
 export const useViajesStore = create((set) => ({
-    viajes: viajesIniciales,
+    viajes: [],
+    establecerViajes: (viajes) => set({ viajes }),
     agregarViaje: (viaje) => set((state) => ({ viajes: [viaje, ...state.viajes] }))
 }))
