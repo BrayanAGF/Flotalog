@@ -1,14 +1,6 @@
 import axios from "axios"
-import { useAuthStore } from "../stores"
 
+// La sesión viaja en la cookie httpOnly del backend; en desarrollo, /api pasa por el proxy de Vite
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL
-})
-
-api.interceptors.request.use((config) => {
-    const { token } = useAuthStore.getState()
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`
-    }
-    return config
+    baseURL: "/api"
 })
