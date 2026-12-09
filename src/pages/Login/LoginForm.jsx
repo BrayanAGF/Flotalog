@@ -19,7 +19,7 @@ const validationSchema = Yup.object({
 
 export function LoginForm() {
     const navigate = useNavigate()
-    const setSesion = useAuthStore((state) => state.setSesion)
+    const setUsuario = useAuthStore((state) => state.setUsuario)
 
     const enviarLogin = async (values, { setStatus }) => {
         setStatus(undefined)
@@ -27,13 +27,10 @@ export function LoginForm() {
             //const sesion = await iniciarSesion({ correo: values.Correo, password: values.Password })
             //setSesion(sesion)
 
-            setSesion({
-                token: "token-de-prueba",
-                usuario: {
-                    id: 1,
-                    nombre: "Usuario de prueba",
-                    correo: values.Correo
-                }
+            setUsuario({
+                id: 1,
+                nombre: "Usuario de prueba",
+                correo: values.Correo
             })
             
             navigate("/monitor", { replace: true })

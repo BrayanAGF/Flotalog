@@ -1,12 +1,18 @@
 import { Navigate } from "react-router"
 import { useAuthStore } from "../../stores"
+import { PantallaCarga } from "../../ui"
 import { LoginForm } from "./LoginForm"
 import styles from "./Login.module.css"
 
 export function Login() {
-    const token = useAuthStore((state) => state.token)
+    const verificando = useAuthStore((state) => state.verificando)
+    const usuario = useAuthStore((state) => state.usuario)
 
-    if (token) {
+    if (verificando) {
+        return <PantallaCarga />
+    }
+
+    if (usuario) {
         return <Navigate to="/monitor" replace />
     }
 
