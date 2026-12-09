@@ -38,3 +38,9 @@ export function formatearNumero(numero, decimales = 0) {
         maximumFractionDigits: decimales
     })
 }
+
+// { marca, modelo, placa } → "International Prostar · JN12345"; sin vehículo → "—"
+export function formatearVehiculo(vehiculo) {
+    if (!vehiculo) return "—"
+    return `${vehiculo.marca} ${vehiculo.modelo} · ${vehiculo.placa}`
+}
