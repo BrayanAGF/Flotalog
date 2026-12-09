@@ -1,1 +1,1 @@
-export { iniciarSesion } from "./Login.service"
+export { iniciarSesion, obtenerSesion } from "./Login.service"

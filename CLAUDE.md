@@ -18,7 +18,7 @@ Las reglas de arquitectura, formularios y convenciones están en `AGENTS.md` y s
 ## Excepciones y decisiones
 
 - `src/ui`: mientras un componente necesario no exista, puedes crearlo en `src/ui` y exportarlo desde `src/ui/index.js` (excepción autorizada a la regla de `AGENTS.md`). Una vez creado, aplica la regla de no modificarlo sin autorización.
-- Backend: la URL base se lee de `import.meta.env.VITE_API_URL` en `src/config/api.js`. Define el valor en `.env.local` (ignorado por git vía `*.local`).
+- Backend: Axios usa `baseURL: "/api"`; en desarrollo, el proxy de `vite.config.js` lo redirige a `http://localhost:3000` (`flotalogBackend`).
 - Todos los textos visibles de la interfaz (etiquetas, mensajes, errores de Yup) van en español.
 - El React Compiler está activo (`vite.config.js`): no agregues `useMemo`/`useCallback`/`memo` manuales salvo necesidad justificada.
 - Código sin punto y coma.

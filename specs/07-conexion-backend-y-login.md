@@ -1,6 +1,6 @@
 # SPEC 07 — Conexión con el backend y login real
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-09
 > **Objetivo:** Conectar el frontend con `flotalogBackend` mediante un proxy de Vite y la instancia Axios de `src/config/api.js`, reemplazar el login simulado por `POST /api/auth/login` con sesión en cookie httpOnly y restaurar la sesión al recargar con `GET /api/auth/me`.
