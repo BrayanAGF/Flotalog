@@ -20,6 +20,7 @@ const validationSchema = Yup.object({
 export function LoginForm() {
     const navigate = useNavigate()
     const setUsuario = useAuthStore((state) => state.setUsuario)
+    const sesionExpirada = useAuthStore((state) => state.sesionExpirada)
 
     const enviarLogin = async (values, { setStatus }) => {
         setStatus(undefined)
@@ -35,6 +36,8 @@ export function LoginForm() {
     const formik = useFormik({
         validateOnBlur: false,
         validateOnChange: false,
+        // Aviso cuando el 401 global cerró la sesión; enviar el formulario lo reemplaza
+        initialStatus: sesionExpirada ? "Tu sesión expiró. Inicia sesión de nuevo." : undefined,
         initialValues: {
             Correo: "",
             Password: ""
