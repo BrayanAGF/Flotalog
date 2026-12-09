@@ -1,6 +1,7 @@
 import { useFormik } from "formik"
 import { useNavigate } from "react-router"
 import * as Yup from "yup"
+import { obtenerMensajeError } from "../../helpers"
 import { iniciarSesion } from "../../services"
 import { useAuthStore } from "../../stores"
 import { Button, Input, PasswordInput } from "../../ui"
@@ -13,7 +14,6 @@ const validationSchema = Yup.object({
         .max(150, "El correo no puede tener más de 150 caracteres"),
     Password: Yup.string()
         .required("La contraseña es requerida")
-        .min(8, "La contraseña debe tener al menos 8 caracteres")
         .max(150, "La contraseña no puede tener más de 150 caracteres")
 })
 
@@ -24,22 +24,11 @@ export function LoginForm() {
     const enviarLogin = async (values, { setStatus }) => {
         setStatus(undefined)
         try {
-            //const sesion = await iniciarSesion({ correo: values.Correo, password: values.Password })
-            //setSesion(sesion)
-
-            setUsuario({
-                id: 1,
-                nombre: "Usuario de prueba",
-                correo: values.Correo
-            })
-            
+            const usuario = await iniciarSesion({ correo: values.Correo, password: values.Password })
+            setUsuario(usuario)
             navigate("/monitor", { replace: true })
         } catch (error) {
-            setStatus(
-                error.response?.status === 401
-                    ? "Correo o contraseña incorrectos"
-                    : "No se pudo conectar con el servidor. Intenta de nuevo."
-            )
+            setStatus(obtenerMensajeError(error))
         }
     }
 
