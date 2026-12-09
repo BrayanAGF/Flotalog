@@ -1,9 +1,10 @@
-import { useId, useRef } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useFormik } from "formik"
 import * as Yup from "yup"
-import { calcularIva, formatearMoneda, formatearVehiculo, obtenerFechaHoy } from "../../../helpers"
-import { Button, Checkbox, ChipTimbrado, Input, Modal, SegmentedControl, Select } from "../../../ui"
+import { calcularIva, formatearMoneda, formatearVehiculo, obtenerFechaHoy, obtenerMensajeError } from "../../../helpers"
+import { listarChoferes, listarTractocamiones } from "../../../services"
 import { useViajesStore } from "../../../stores"
+import { Button, Input, Modal, SegmentedControl, Select } from "../../../ui"
 import styles from "./RegistrarViajeModal.module.css"
 
 const SOLO_LETRAS = /^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/
@@ -24,11 +25,12 @@ const validationSchema = Yup.object({
     Camion: Yup.string().required("Selecciona un camión"),
     Contenedor: Yup.string()
         .trim()
-        .matches(/^[A-Za-z]{4}\d{7}$/, {
-            message: "El contenedor debe tener 4 letras y 7 dígitos (p. ej. WHSU8528069)",
-            excludeEmptyString: true
-        }),
-    Cliente: Yup.string().required("Selecciona un cliente"),
+        .required("El contenedor es requerido")
+        .max(30, "El contenedor no puede tener más de 30 caracteres"),
+    Cliente: Yup.string()
+        .trim()
+        .required("El cliente es requerido")
+        .max(150, "El cliente no puede tener más de 150 caracteres"),
     Importe: Yup.number()
         // Yup convierte "" en NaN; así el vacío cae en "requerido" y no en "debe ser un número"
         .transform((valor, original) => (typeof original === "string" && original.trim() === "" ? undefined : valor))
@@ -56,11 +58,15 @@ const valoresIniciales = () => ({
     Facturar: true
 })
 
-// Provisional (SPEC 08, paso 3): las listas salen de los viajes cargados hasta conectar los catálogos en el paso 4
-const opcionesUnicas = (viajes, obtenerValor) =>
-    [...new Set(viajes.map(obtenerValor))]
-        .sort((a, b) => a.localeCompare(b, "es"))
-        .map((valor) => ({ value: valor, label: valor }))
+// El valor de cada opción es el id en string: así lo maneja el <select>
+const opcionesChofer = (choferes) => choferes.map((chofer) => ({ value: String(chofer.id), label: chofer.nombre }))
+const opcionesCamion = (camiones) => camiones.map((camion) => ({ value: String(camion.id), label: formatearVehiculo(camion) }))
+
+// Placeholder de un select de catálogo según su estado
+const placeholderCatalogo = (cargando, opciones, normal, vacio) => {
+    if (cargando) return "Cargando…"
+    return opciones.length === 0 ? vacio : normal
+}
 
 const opcionesTipoPago = [
     {
@@ -92,9 +98,38 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
     const formId = useId()
     const formRef = useRef(null)
     const viajes = useViajesStore((state) => state.viajes)
-    const opcionesChofer = opcionesUnicas(viajes.filter((viaje) => viaje.chofer), (viaje) => viaje.chofer.nombre)
-    const opcionesCamion = opcionesUnicas(viajes.filter((viaje) => viaje.vehiculo), (viaje) => formatearVehiculo(viaje.vehiculo))
-    const opcionesCliente = opcionesUnicas(viajes, (viaje) => viaje.cliente)
+    const sugerenciasCliente = [...new Set(viajes.map((viaje) => viaje.cliente))].sort((a, b) => a.localeCompare(b, "es"))
+
+    // Catálogos: null mientras cargan; se piden cada vez que el modal se abre o se pulsa Reintentar
+    const [catalogos, setCatalogos] = useState(null)
+    const [intento, setIntento] = useState(0)
+
+    useEffect(() => {
+        if (!open) return
+        let vigente = true
+        Promise.all([listarChoferes(), listarTractocamiones()])
+            .then(([choferes, camiones]) => {
+                if (vigente) setCatalogos({ choferes, camiones })
+            })
+            .catch((error) => {
+                if (vigente) setCatalogos({ error: obtenerMensajeError(error) })
+            })
+        // Si el modal se cierra antes de responder, se descarta el resultado
+        return () => {
+            vigente = false
+        }
+    }, [open, intento])
+
+    const cargandoCatalogos = catalogos === null
+    const errorCatalogos = catalogos?.error ?? null
+    const catalogosListos = !cargandoCatalogos && !errorCatalogos
+    const choferes = catalogosListos ? opcionesChofer(catalogos.choferes) : []
+    const camiones = catalogosListos ? opcionesCamion(catalogos.camiones) : []
+
+    const reintentar = () => {
+        setCatalogos(null)
+        setIntento((valor) => valor + 1)
+    }
 
     const formik = useFormik({
         validateOnBlur: false,
@@ -104,11 +139,13 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
         onSubmit: (values, { resetForm }) => {
             onRegistrar(values)
             resetForm({ values: valoresIniciales() })
+            setCatalogos(null)
         }
     })
 
     const cerrar = () => {
         formik.resetForm({ values: valoresIniciales() })
+        setCatalogos(null)
         onClose()
     }
 
@@ -130,12 +167,11 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
     const importe = Number.isFinite(importeNumero) && importeNumero > 0 ? importeNumero : 0
     const iva = values.Facturar ? calcularIva(importe) : 0
     const total = importe + iva
-    const timbrado = values.Facturar ? "pendiente" : "no_aplica"
 
     const acciones = (
         <div className={styles.actions}>
             <Button className={`${styles.footerButton} ${styles.cancelButton}`} onClick={cerrar}>Cancelar</Button>
-            <Button type="submit" form={formId} className={`${styles.footerButton} ${styles.submitButton}`}>
+            <Button type="submit" form={formId} disabled={!catalogosListos} className={`${styles.footerButton} ${styles.submitButton}`}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
@@ -157,9 +193,6 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                 <div className={styles.mobileSummary}>
                     <div className={styles.mobileTaxes}>
                         <span>IVA {formatearMoneda(iva)}</span>
-                        <span className={styles.mobileTimbrado}>
-                            Timbrado <ChipTimbrado timbrado={timbrado} />
-                        </span>
                     </div>
                     <div className={styles.mobileTotal}>
                         <span>Total</span>
@@ -228,12 +261,19 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                         <h3 id={`${formId}-unidad`} className={styles.sectionTitle}><span className={styles.sectionNumber}>02</span>Unidad</h3>
                         <p className={styles.sectionText}>Quién maneja y con qué equipo.</p>
                     </div>
+                    {errorCatalogos && (
+                        <div className={styles.errorCatalogos} role="alert">
+                            <p>{errorCatalogos}</p>
+                            <Button className={styles.retryButton} onClick={reintentar}>Reintentar</Button>
+                        </div>
+                    )}
                     <Select
                         id="Chofer"
                         name="Chofer"
                         label={<Obligatorio>Chofer</Obligatorio>}
-                        placeholder="Selecciona chofer"
-                        options={opcionesChofer}
+                        placeholder={placeholderCatalogo(cargandoCatalogos, choferes, "Selecciona chofer", "Sin choferes activos")}
+                        options={choferes}
+                        disabled={!catalogosListos}
                         value={values.Chofer}
                         onChange={formik.handleChange}
                         error={errors.Chofer}
@@ -243,8 +283,9 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                             id="Camion"
                             name="Camion"
                             label={<Obligatorio>Camión</Obligatorio>}
-                            placeholder="Selecciona camión"
-                            options={opcionesCamion}
+                            placeholder={placeholderCatalogo(cargandoCatalogos, camiones, "Selecciona camión", "Sin tractocamiones registrados")}
+                            options={camiones}
+                            disabled={!catalogosListos}
                             value={values.Camion}
                             onChange={formik.handleChange}
                             error={errors.Camion}
@@ -254,7 +295,7 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                         <Input
                             id="Contenedor"
                             name="Contenedor"
-                            label="Contenedor"
+                            label={<Obligatorio>Contenedor</Obligatorio>}
                             placeholder="p. ej. WHSU8528069"
                             autoComplete="off"
                             value={values.Contenedor}
@@ -270,16 +311,20 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                         <p className={styles.sectionText}>El IVA se calcula al 16% cuando el viaje se factura.</p>
                     </div>
                     <div className={styles.cliente}>
-                        <Select
+                        <Input
                             id="Cliente"
                             name="Cliente"
                             label={<Obligatorio>Cliente</Obligatorio>}
-                            placeholder="Selecciona cliente"
-                            options={opcionesCliente}
+                            placeholder="Nombre del cliente"
+                            autoComplete="off"
+                            list={`${formId}-clientes`}
                             value={values.Cliente}
                             onChange={formik.handleChange}
                             error={errors.Cliente}
                         />
+                        <datalist id={`${formId}-clientes`}>
+                            {sugerenciasCliente.map((cliente) => <option key={cliente} value={cliente} />)}
+                        </datalist>
                     </div>
                     <div className={styles.importe}>
                         <Input
@@ -328,10 +373,6 @@ export function RegistrarViajeModal({ open, onClose, onRegistrar }) {
                             <dt>Total</dt>
                             <dd>{formatearMoneda(total)}</dd>
                         </div>
-                        {/* <div className={styles.resumenRow}>
-                            <dt>Timbrado</dt>
-                            <dd><ChipTimbrado timbrado={timbrado} /></dd>
-                        </div> */}
                     </dl>
                 </section>
             </form>

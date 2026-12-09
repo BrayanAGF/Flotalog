@@ -158,6 +158,24 @@
     display: none;
 }
 
+/* Error al cargar choferes y camiones: ocupa las columnas de campos de la sección Unidad */
+
+.errorCatalogos {
+    grid-column: 2 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: #B3261E;
+}
+
+.retryButton {
+    height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
+}
+
 /* Vista móvil (Registrar viaje · Móvil, 390×844) */
 
 @media (max-width: 640px) {
