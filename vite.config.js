@@ -8,4 +8,10 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    proxy: {
+      // Mismo origen que el backend (flotalogBackend): la cookie SameSite=Strict viaja sin CORS
+      '/api': { target: 'http://localhost:3000', changeOrigin: true }
+    }
+  }
 })
